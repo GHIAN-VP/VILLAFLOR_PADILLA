@@ -1,0 +1,170 @@
+/* Tema Claro - Estilos Externos */
+
+/* Variables de tema claro */
+:root {
+    --color-primario: #3498db;
+    --color-secundario: #2980b9;
+    --color-fondo: #ecf0f1;
+    --color-texto: #2c3e50;
+    --color-bordes: #bdc3c7;
+    --color-tarjetas: #ffffff;
+    --color-sombra: rgba(0,0,0,0.1);
+}
+
+/* Estilos base */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--color-bordes);
+}
+
+.controles-tema {
+    display: flex;
+    gap: 10px;
+}
+
+/* Navegación */
+.nav-principal {
+    background: var(--color-tarjetas);
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--color-sombra);
+}
+
+/* Contenido principal */
+.contenido-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.seccion {
+    background: var(--color-tarjetas);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--color-sombra);
+}
+
+/* Tarjetas */
+.tarjeta {
+    background: var(--color-tarjetas);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--color-bordes);
+    margin-bottom: 20px;
+}
+
+/* Grid de demostración */
+.grid-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Elementos interactivos */
+.elementos-interactivos {
+    margin-top: 20px;
+}
+
+.grupo-botones {
+    text-align: center;
+    padding: 20px;
+    background: var(--color-fondo);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Botones con estilos externos */
+.btn-externo {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    margin: 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231,76,60,0.3);
+}
+
+.btn-externo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231,76,60,0.4);
+}
+
+/* Botones con estilos internos (definidos en el HTML) */
+.btn-interno {
+    background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    margin: 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(243,156,18,0.3);
+}
+
+.btn-interno:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(243,156,18,0.4);
+}
+
+/* Footer */
+footer {
+    background: var(--color-tarjetas);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--color-sombra);
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-principal {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .controles-tema {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .grid-demo {
+        grid-template-columns: 1fr;
+    }
+    
+    .seccion {
+        padding: 20px;
+    }
+}

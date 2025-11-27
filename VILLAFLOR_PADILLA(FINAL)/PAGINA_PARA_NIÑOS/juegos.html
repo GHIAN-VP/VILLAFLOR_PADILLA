@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos de Química - Química Divertida</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .games-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color2);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-card h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .game-card p {
+            font-size: 1.3rem;
+            color: var(--color5);
+            margin-bottom: 1.5rem;
+        }
+
+        .game-room {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+        }
+
+        .game-active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .game-title {
+            color: var(--color5);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        .score-display {
+            display: flex;
+            gap: 2rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .score-item {
+            background: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--color3);
+        }
+
+        .game-board {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--color3);
+            position: relative;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background: var(--color4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card .front, .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        .memory-card .front {
+            background: var(--color4);
+            color: white;
+        }
+
+        .memory-card .back {
+            background: white;
+            color: var(--color5);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: var(--color9);
+            transform: scale(0.95);
+            box-shadow: 0 0 20px var(--color9);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .quiz-question {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--color5);
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .quiz-option {
+            background: var(--color2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border: none;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .quiz-option:hover {
+            transform: scale(1.05);
+            background: var(--color4);
+        }
+
+        .quiz-option.correct {
+            background: var(--color9);
+            animation: pulse 0.5s ease;
+        }
+
+        .quiz-option.incorrect {
+            background: var(--color1);
+            animation: shake 0.5s ease;
+        }
+
+        .quiz-feedback {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            min-height: 30px;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .quiz-feedback.correct {
+            color: var(--color9);
+            background: #e8f5e9;
+        }
+
+        .quiz-feedback.incorrect {
+            color: var(--color1);
+            background: #ffebee;
+        }
+
+        .sorting-game {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .sorting-area {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .category {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+            min-height: 200px;
+            border: 3px dashed #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .category.active {
+            border-color: var(--color2);
+            background: #e8f5e8;
+            transform: scale(1.02);
+        }
+
+        .category h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .category p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .category-dropzone {
+            min-height: 120px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem;
+            justify-content: center;
+        }
+
+        .elements-to-sort {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            border: 3px solid var(--color3);
+        }
+
+        .sort-element {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.3rem;
+            cursor: grab;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .sort-element.dragging {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .sort-element.correct {
+            background: var(--color9) !important;
+            animation: bounce 0.5s ease;
+        }
+
+        .sort-element.incorrect {
+            background: var(--color1) !important;
+            animation: shake 0.5s ease;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .timer {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color1);
+            margin: 1.5rem 0;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            display: inline-block;
+            min-width: 100px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 400px;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color9);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .game-completion {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--color9), var(--color2));
+            color: white;
+            border-radius: 20px;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .completion-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-message {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-stats {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .element-info-popup {
+            position: absolute;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 100;
+            max-width: 300px;
+            display: none;
+            border: 3px solid var(--color2);
+        }
+
+        .element-info-popup h4 {
+            color: var(--color4);
+            margin-bottom: 0.5rem;
+        }
+
+        .element-info-popup p {
+            font-size: 1.1rem;
+            margin: 0.3rem 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .sorting-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bubbles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🎮</div>
+            <h1>Juegos de Química</h1>
+            <div class="logo-icon">🏆</div>
+        </div>
+        <p class="subtitle">¡Aprende química jugando y divirtiéndote!</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="elements.html" class="nav-link"><i class="fas fa-atom"></i> Elementos</a></li>
+            <li><a href="experiments.html" class="nav-link"><i class="fas fa-flask"></i> Experimentos</a></li>
+            <li><a href="juegos.html" class="nav-link active"><i class="fas fa-gamepad"></i> Juegos</a></li>
+            <li><a href="aprende.html" class="nav-link"><i class="fas fa-book"></i> Aprende Más</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Dashboard de Juegos -->
+        <section id="gamesDashboard">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2>¡Elige tu Juego Favorito! <i class="fas fa-trophy"></i></h2>
+                    <p class="welcome-text">Selecciona uno de estos juegos divertidos para aprender química de una manera emocionante. ¡Gana puntos y conviértete en un maestro de la química!</p>
+                </div>
+            </div>
+
+            <div class="games-dashboard">
+                <div class="game-card" onclick="startGame('memory')">
+                    <div class="game-icon">🧠</div>
+                    <h3>Memoria de Elementos</h3>
+                    <p>Encuentra las parejas de símbolos y nombres de elementos químicos</p>
+                    <div class="score-item">Mejor: <span id="bestMemoryScore">0</span></div>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="game-card" onclick="startGame('quiz')">
+                    <div class="game-icon">❓</div>
+                    <h3>Quiz Químico</h3>
+                    <p>Responde preguntas sobre elementos y compuestos químicos</p>
+                    <div class="score-item">Mejor: <span id="bestQuizScore">0</span></div>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="game-card" onclick="startGame('sorting')">
+                    <div class="game-icon">📦</div>
+                    <h3>Clasifica Elementos</h3>
+                    <p>Arrastra elementos a sus categorías correctas</p>
+                    <div class="score-item">Mejor: <span id="bestSortingScore">0</span></div>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+
+                <div class="game-card" onclick="startGame('speed')">
+                    <div class="game-icon">⚡</div>
+                    <h3>Velocidad Química</h3>
+                    <p>Encuentra elementos rápidamente antes de que se acabe el tiempo</p>
+                    <div class="score-item">Mejor: <span id="bestSpeedScore">0</span></div>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Juego: Memoria de Elementos -->
+        <section id="memoryGame" class="game-room">
+            <div class="game-header">
+                <h2 class="game-title">🧠 Memoria de Elementos</h2>
+                <div class="score-display">
+                    <div class="score-item">Pares: <span id="memoryPairs">0</span>/8</div>
+                    <div class="score-item">Intentos: <span id="memoryAttempts">0</span></div>
+                    <div class="score-item">Tiempo: <span id="memoryTime">0s</span></div>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="memory-grid" id="memoryGrid">
+                    <!-- Las cartas se generan con JavaScript -->
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="memoryProgress" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="game-completion" id="memoryCompletion">
+                <div class="completion-icon">🎉</div>
+                <div class="completion-message">¡Felicidades! Completaste el juego</div>
+                <div class="completion-stats" id="memoryStats"></div>
+                <button class="play-btn" onclick="startGame('memory')">Jugar Otra Vez</button>
+            </div>
+
+            <div class="game-controls">
+                <button class="play-btn" onclick="startGame('memory')">
+                    <i class="fas fa-redo"></i> Reiniciar
+                </button>
+                <button class="play-btn" onclick="showGameHelp('memory')" style="background: var(--color4);">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </button>
+                <button class="play-btn" onclick="backToDashboard()" style="background: var(--color1);">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+        </section>
+
+        <!-- Juego: Quiz Químico -->
+        <section id="quizGame" class="game-room">
+            <div class="game-header">
+                <h2 class="game-title">❓ Quiz Químico</h2>
+                <div class="score-display">
+                    <div class="score-item">Puntuación: <span id="quizScore">0</span></div>
+                    <div class="score-item">Pregunta: <span id="questionNumber">1</span>/10</div>
+                    <div class="timer" id="quizTimer">60</div>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="quiz-container">
+                    <div class="quiz-question" id="quizQuestion">
+                        ¿Preparado para el desafío químico?
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Las opciones se generan con JavaScript -->
+                    </div>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-completion" id="quizCompletion">
+                <div class="completion-icon">🏆</div>
+                <div class="completion-message" id="quizCompletionMessage"></div>
+                <div class="completion-stats" id="quizStats"></div>
+                <button class="play-btn" onclick="startGame('quiz')">Jugar Otra Vez</button>
+            </div>
+
+            <div class="game-controls">
+                <button class="play-btn" onclick="startGame('quiz')">
+                    <i class="fas fa-play"></i> Comenzar
+                </button>
+                <button class="play-btn" onclick="showGameHelp('quiz')" style="background: var(--color4);">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </button>
+                <button class="play-btn" onclick="backToDashboard()" style="background: var(--color1);">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+        </section>
+
+        <!-- Juego: Clasifica Elementos -->
+        <section id="sortingGame" class="game-room">
+            <div class="game-header">
+                <h2 class="game-title">📦 Clasifica Elementos</h2>
+                <div class="score-display">
+                    <div class="score-item">Correctos: <span id="sortCorrect">0</span></div>
+                    <div class="score-item">Incorrectos: <span id="sortIncorrect">0</span></div>
+                    <div class="score-item">Por clasificar: <span id="sortRemaining">8</span></div>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="sorting-game">
+                    <div class="sorting-area">
+                        <div class="category" id="metalsCategory">
+                            <h3>Metales 🛠️</h3>
+                            <p>Conductores de electricidad y calor</p>
+                            <div class="category-dropzone" ondrop="dropElement(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                        <div class="category" id="nonmetalsCategory">
+                            <h3>No Metales 🌳</h3>
+                            <p>No conducen electricidad</p>
+                            <div class="category-dropzone" ondrop="dropElement(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                        <div class="category" id="nobleGasesCategory">
+                            <h3>Gases Nobles 💡</h3>
+                            <p>No reaccionan fácilmente</p>
+                            <div class="category-dropzone" ondrop="dropElement(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                    </div>
+                    <div class="elements-to-sort" id="elementsToSort">
+                        <!-- Los elementos se generan con JavaScript -->
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sortingProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-completion" id="sortingCompletion">
+                <div class="completion-icon">⭐</div>
+                <div class="completion-message">¡Perfecto! Clasificaste todos los elementos</div>
+                <div class="completion-stats" id="sortingStats"></div>
+                <button class="play-btn" onclick="startGame('sorting')">Jugar Otra Vez</button>
+            </div>
+
+            <div class="game-controls">
+                <button class="play-btn" onclick="startGame('sorting')">
+                    <i class="fas fa-play"></i> Nuevo Juego
+                </button>
+                <button class="play-btn" onclick="checkSorting()" style="background: var(--color9);">
+                    <i class="fas fa-check"></i> Verificar
+                </button>
+                <button class="play-btn" onclick="showGameHelp('sorting')" style="background: var(--color4);">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </button>
+                <button class="play-btn" onclick="backToDashboard()" style="background: var(--color1);">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+        </section>
+
+        <!-- Juego: Velocidad Química -->
+        <section id="speedGame" class="game-room">
+            <div class="game-header">
+                <h2 class="game-title">⚡ Velocidad Química</h2>
+                <div class="score-display">
+                    <div class="score-item">Puntos: <span id="speedScore">0</span></div>
+                    <div class="score-item">Encontrados: <span id="speedFound">0</span></div>
+                    <div class="timer" id="speedTimer">60</div>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="speed-instructions" id="speedInstructions">
+                    <h3 style="color: var(--color4); margin-bottom: 1rem;">¡Encuentra los elementos rápidamente!</h3>
+                    <p style="font-size: 1.4rem; margin-bottom: 2rem;">Haz clic en el elemento que coincida con la descripción</p>
+                    <div class="target-element" id="targetElement" style="font-size: 2rem; font-weight: bold; color: var(--color1);"></div>
+                </div>
+                <div class="elements-grid" id="speedElementsGrid" style="display: none;">
+                    <!-- Los elementos de velocidad se generan con JavaScript -->
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="speedProgress" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="game-completion" id="speedCompletion">
+                <div class="completion-icon">🚀</div>
+                <div class="completion-message" id="speedCompletionMessage"></div>
+                <div class="completion-stats" id="speedStats"></div>
+                <button class="play-btn" onclick="startGame('speed')">Jugar Otra Vez</button>
+            </div>
+
+            <div class="game-controls">
+                <button class="play-btn" onclick="startGame('speed')">
+                    <i class="fas fa-play"></i> Comenzar
+                </button>
+                <button class="play-btn" onclick="showGameHelp('speed')" style="background: var(--color4);">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </button>
+                <button class="play-btn" onclick="backToDashboard()" style="background: var(--color1);">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+        </section>
+
+        <!-- Popup de información de elementos -->
+        <div class="element-info-popup" id="elementInfoPopup"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>¡La diversión y el aprendizaje van de la mano! <i class="fas fa-gamepad"></i></p>
+            <div class="social-icons">
+                <span class="social-icon">🎮</span>
+                <span class="social-icon">🏆</span>
+                <span class="social-icon">⭐</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="games-script.js"></script>
+</body>
+</html>

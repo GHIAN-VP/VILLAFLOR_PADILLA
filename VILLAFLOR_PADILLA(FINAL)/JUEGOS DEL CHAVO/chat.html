@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat del Chavo del 8</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #8b4513;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 95vh;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+            margin-bottom: 20px;
+            border: 4px solid #8b4513;
+            position: relative;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: linear-gradient(90deg, #ff0000, #ffcc00, #008000, #0000ff);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #8b4513;
+            text-shadow: 2px 2px 0 #ffcc00;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8b4513;
+            font-weight: bold;
+        }
+
+        .chavo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #8b4513;
+        }
+
+        .chat-interface {
+            flex: 1;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            min-height: 500px;
+        }
+
+        /* Panel de personajes */
+        .characters-panel {
+            flex: 0 0 280px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 15px;
+            border: 3px solid #8b4513;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+            overflow-y: auto;
+        }
+
+        .characters-panel h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        /* Contenedor del chat */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            border: 3px solid #8b4513;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+            overflow: hidden;
+            min-width: 0; /* Para flexbox en móviles */
+        }
+
+        /* Tarjetas de personajes */
+        .character-card {
+            background: #fff9e6;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ffcc00;
+        }
+
+        .character-card:hover {
+            background: #ffcc00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(139, 69, 19, 0.2);
+        }
+
+        .character-card.active {
+            background: #ffcc00;
+            border-color: #8b4513;
+            transform: scale(1.02);
+        }
+
+        .character-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .character-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #8b4513;
+            background: #ffcc00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .character-info h3 {
+            color: #8b4513;
+            margin-bottom: 3px;
+            font-size: 1.1rem;
+        }
+
+        .character-status {
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-online {
+            color: #228B22;
+        }
+
+        .status-busy {
+            color: #DC143C;
+        }
+
+        .character-description {
+            font-size: 0.85rem;
+            color: #654321;
+            line-height: 1.3;
+        }
+
+        /* Encabezado del chat */
+        .chat-header {
+            background: #8b4513;
+            padding: 15px;
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        .current-character {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .current-character .character-avatar {
+            border-color: #ffcc00;
+        }
+
+        .current-character h3 {
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+
+        .current-character .character-status {
+            color: #ffcc00;
+        }
+
+        /* Área de mensajes */
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fff9e6;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            animation: messageAppear 0.3s ease;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            background: #8b4513;
+            color: #ffcc00;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message {
+            background: #ffcc00;
+            color: #8b4513;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .message-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #8b4513;
+            background: #ffcc00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .user-message .message-avatar {
+            border-color: #ffcc00;
+            background: #8b4513;
+            color: #ffcc00;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        /* Indicador de escritura */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #ffcc00;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            background: #8b4513;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Área de entrada */
+        .chat-input-area {
+            padding: 15px;
+            background: #8b4513;
+            border-top: 3px solid #ffcc00;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #ffcc00;
+            border-radius: 20px;
+            background: #fff9e6;
+            color: #8b4513;
+            font-size: 0.95rem;
+            resize: none;
+            max-height: 100px;
+            min-height: 45px;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        #chat-input::placeholder {
+            color: #8b4513;
+            opacity: 0.7;
+        }
+
+        #chat-input:focus {
+            outline: none;
+            border-color: #ff9900;
+            box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.3);
+        }
+
+        .send-btn {
+            background: #ffcc00;
+            color: #8b4513;
+            border: 2px solid #ffcc00;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .send-btn:hover {
+            background: #ff9900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Respuestas rápidas */
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .quick-reply {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+        }
+
+        .quick-reply:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Estadísticas */
+        .chat-stats {
+            background: #fff9e6;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border: 2px solid #ffcc00;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 8px;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #654321;
+            font-weight: bold;
+        }
+
+        /* Navegación */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #8b4513;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ffcc00;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid #ffcc00;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: #654321;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Notificación */
+        .notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #8b4513;
+            color: #ffcc00;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border: 2px solid #ffcc00;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                height: auto;
+                min-height: 95vh;
+            }
+            
+            .chat-interface {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .characters-panel {
+                flex: none;
+                max-height: 250px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .character-card {
+                padding: 10px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .input-container {
+                gap: 8px;
+            }
+            
+            #chat-input {
+                padding: 10px 14px;
+                font-size: 0.9rem;
+            }
+            
+            .send-btn {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .navigation {
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .chavo-icon {
+                font-size: 2rem;
+            }
+            
+            .characters-panel {
+                padding: 12px;
+            }
+            
+            .character-header {
+                gap: 8px;
+            }
+            
+            .character-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .quick-replies {
+                gap: 6px;
+            }
+            
+            .quick-reply {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+            }
+            
+            .stat-number {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Scroll personalizado */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #fff9e6;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #ffcc00;
+            border-radius: 3px;
+        }
+
+        .characters-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .characters-panel::-webkit-scrollbar-track {
+            background: #fff9e6;
+            border-radius: 3px;
+        }
+
+        .characters-panel::-webkit-scrollbar-thumb {
+            background: #8b4513;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="chavo-icon">💬</div>
+            <h1>CHAT DEL CHAVO DEL 8</h1>
+            <p class="subtitle">¡Conversa con los personajes de la vecindad!</p>
+        </header>
+
+        <div class="chat-interface">
+            <div class="characters-panel">
+                <h3><i class="fas fa-users"></i> Personajes de la Vecindad</h3>
+                
+                <div class="character-card active" data-character="chavo">
+                    <div class="character-header">
+                        <div class="character-avatar">🧢</div>
+                        <div class="character-info">
+                            <h3>El Chavo</h3>
+                            <div class="character-status status-online">
+                                <i class="fas fa-circle"></i> En línea
+                            </div>
+                        </div>
+                    </div>
+                    <div class="character-description">
+                        "¡Fue sin querer queriendo!" Vive en el barril 8 y siempre tiene hambre.
+                    </div>
+                </div>
+
+                <div class="character-card" data-character="quico">
+                    <div class="character-header">
+                        <div class="character-avatar">👦</div>
+                        <div class="character-info">
+                            <h3>Quico</h3>
+                            <div class="character-status status-online">
+                                <i class="fas fa-circle"></i> En línea
+                            </div>
+                        </div>
+                    </div>
+                    <div class="character-description">
+                        "¡Ya lo sé, no me lo digas!" Rico y consentido, vive en el departamento 14.
+                    </div>
+                </div>
+
+                <div class="character-card" data-character="chilindrina">
+                    <div class="character-header">
+                        <div class="character-avatar">👧</div>
+                        <div class="character-info">
+                            <h3>Chilindrina</h3>
+                            <div class="character-status status-online">
+                                <i class="fas fa-circle"></i> En línea
+                            </div>
+                        </div>
+                    </div>
+                    <div class="character-description">
+                        "¡Papá, papá, papá!" Lista y traviesa, hija de Don Ramón.
+                    </div>
+                </div>
+
+                <div class="character-card" data-character="donramon">
+                    <div class="character-header">
+                        <div class="character-avatar">👨</div>
+                        <div class="character-info">
+                            <h3>Don Ramón</h3>
+                            <div class="character-status status-busy">
+                                <i class="fas fa-circle"></i> Ocupado
+                            </div>
+                        </div>
+                    </div>
+                    <div class="character-description">
+                        "¡Tengo mucha hambre!" Padre de la Chilindrina, siempre sin trabajo.
+                    </div>
+                </div>
+
+                <div class="chat-stats">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="messages-sent">0</div>
+                            <div class="stat-label">Mensajes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="characters-chatted">1</div>
+                            <div class="stat-label">Personajes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="chat-time">0</div>
+                            <div class="stat-label">Minutos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="current-character">
+                        <div class="character-avatar">🧢</div>
+                        <div>
+                            <h3>El Chavo</h3>
+                            <div class="character-status status-online">
+                                <i class="fas fa-circle"></i> Escribiendo...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-header">
+                            <div class="message-avatar">🧢</div>
+                            <div class="message-sender">El Chavo</div>
+                        </div>
+                        ¡Hola! Soy el Chavo del 8. ¿Qué tal? ¿Ya te cayó el veinte? Puedes preguntarme sobre la vecindad, mis amigos, o por qué siempre tengo hambre.
+                        <div class="message-time">Ahora mismo</div>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="input-container">
+                        <textarea id="chat-input" placeholder="Escribe tu mensaje al Chavo..." rows="1"></textarea>
+                        <button class="send-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-replies">
+                        <div class="quick-reply" data-message="Hola">👋 ¡Hola!</div>
+                        <div class="quick-reply" data-message="Qué haces">🎮 ¿Qué haces?</div>
+                        <div class="quick-reply" data-message="Tienes hambre">🍔 ¿Tienes hambre?</div>
+                        <div class="quick-reply" data-message="Dónde vives">🏠 ¿Dónde vives?</div>
+                        <div class="quick-reply" data-message="Quién es tu amigo">👦 ¿Quién es tu amigo?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Inicio</a>
+
+            <a href="editor.html" class="nav-btn"><i class="fas fa-edit"></i> Bloc de Notas</a>
+            <a href="votacion.html" class="nav-btn"><i class="fas fa-poll"></i> Encuestas</a>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        ¡Se me chispoteó! Mensaje enviado
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const characterCards = document.querySelectorAll('.character-card');
+        const quickReplies = document.querySelectorAll('.quick-reply');
+        const notification = document.getElementById('notification');
+
+        // Estadísticas
+        const messagesSentEl = document.getElementById('messages-sent');
+        const charactersChattedEl = document.getElementById('characters-chatted');
+        const chatTimeEl = document.getElementById('chat-time');
+
+        // Estado del chat
+        let currentCharacter = 'chavo';
+        let messageCount = 0;
+        let chatStartTime = new Date();
+        let charactersChatted = new Set(['chavo']);
+
+        // Base de conocimiento por personaje
+        const characterKnowledge = {
+            chavo: {
+                name: 'El Chavo',
+                avatar: '🧢',
+                responses: {
+                    'hola': [
+                        '¡Hola! ¿Qué tal? ¿Ya te cayó el veinte?',
+                        '¡Hola! ¡Es que no me tienen paciencia!',
+                        '¡Hola! ¿Qué fue lo que pasó? ¡Ah, nada, saludaba nomás!'
+                    ],
+                    'hambre': [
+                        '¡Ay, no me hables de comida! Se me antojaron unos tacos de la señora de los tacos.',
+                        '¡Tengo mucha hambre! Pero Don Ramón dice que hasta que no pague el señor Barriga...',
+                        '¡Qué hambre! Ojalá la Chilindrina me invite un sandwich de jamón.'
+                    ],
+                    'vives': [
+                        'Yo vivo en el barril número 8, pero a veces me quedo en el departamento 71 con Don Ramón.',
+                        'Mi casa es el barril, pero no le digas a nadie que a veces me meto a la pileta a bañarme.',
+                        'En el barril 8, pero cuando hace frío Don Ramón me deja quedarme en su departamento.'
+                    ],
+                    'amigo': [
+                        'Mis mejores amigos son Quico y la Chilindrina, aunque a veces nos peleamos por los juguetes.',
+                        'La Chilindrina es mi amiga, y Quico también, pero no le digas que lo dije.',
+                        'Todos en la vecindad son mis amigos, hasta Doña Florinda, aunque siempre me regaña.'
+                    ],
+                    'haces': [
+                        'Ando buscando qué hacer, a veces juego futbol con una pelota de trapo con mis amigos.',
+                        'Nada, ando viendo si consigo algo de comer o si me invitan a jugar.',
+                        'Estoy escondiéndome del señor Barriga que viene a cobrar la renta.'
+                    ],
+                    'default': [
+                        '¡Fue sin querer queriendo!',
+                        '¡Se me chispoteó!',
+                        '¡Eso, eso, eso!',
+                        '¡No contaban con mi astucia!',
+                        '¡Ta, ta, ta, ta!'
+                    ]
+                }
+            },
+            quico: {
+                name: 'Quico',
+                avatar: '👦',
+                responses: {
+                    'hola': [
+                        '¡Ya lo sé, no me lo digas! ¡Hola!',
+                        '¡Bueno, pero no se enoje! ¡Hola!',
+                        '¡Hola! Mi mamá me manda saludos.'
+                    ],
+                    'default': [
+                        '¡No me simpatizas!',
+                        '¡Mi mamá me lo va a prohibir!',
+                        '¡Tenían que ser el Chavo y la Chilindrina!',
+                        '¡Mi mamá me compra más juguetes que a ustedes!'
+                    ]
+                }
+            },
+            chilindrina: {
+                name: 'Chilindrina',
+                avatar: '👧',
+                responses: {
+                    'hola': [
+                        '¡Papá, papá, papá! ¡Mira, alguien me está saludando!',
+                        '¡Hola! ¿Trajiste dulces?',
+                        '¡Hola! ¿Viste a mi papá?'
+                    ],
+                    'default': [
+                        '¡No seas malo!',
+                        '¡Regáñenlo, no a mí!',
+                        '¡Es que el Chavo empezó!',
+                        '¡Yo soy la que manda aquí!',
+                        '¡Mi papá me defiende!'
+                    ]
+                }
+            },
+            donramon: {
+                name: 'Don Ramón',
+                avatar: '👨',
+                responses: {
+                    'hola': [
+                        '¡Hola! Pero no me pidas dinero que no tengo.',
+                        '¡Hola! ¿No tendrás un taco que me invites?',
+                        '¡Hola! Si vienes del señor Barriga, dile que no estoy.'
+                    ],
+                    'default': [
+                        '¡Tengo mucha hambre!',
+                        '¡Ay, se me fue el avión!',
+                        '¡La situación está peluda!',
+                        '¡Vámonos que nos alcanza!',
+                        '¡No tengo un cinco!'
+                    ]
+                }
+            }
+        };
+
+        // Frases para notificaciones
+        const frasesChavo = [
+            "¡Se me chispoteó! Mensaje enviado",
+            "¡Fue sin querer queriendo! Enviado",
+            "¡Eso, eso, eso! Listo",
+            "¡No contaban con mi astucia! Hecho"
+        ];
+
+        // Inicializar chat
+        function initializeChat() {
+            updateStats();
+            startChatTimer();
+        }
+
+        // Enviar mensaje
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Agregar mensaje del usuario
+            addMessage(message, 'user');
+            chatInput.value = '';
+            messageCount++;
+            
+            // Mostrar indicador de escritura
+            showTypingIndicator();
+            
+            // Respuesta del bot después de un retraso
+            setTimeout(() => {
+                hideTypingIndicator();
+                const botMessage = getBotResponse(message);
+                addMessage(botMessage, 'bot');
+                updateStats();
+                showNotification();
+            }, 1000 + Math.random() * 1000);
+        }
+
+        // Agregar mensaje al chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const character = characterKnowledge[currentCharacter];
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <div class="message-avatar">${sender === 'bot' ? character.avatar : '👤'}</div>
+                    <div class="message-sender">${sender === 'bot' ? character.name : 'Tú'}</div>
+                </div>
+                ${text}
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Obtener respuesta del bot
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            const character = characterKnowledge[currentCharacter];
+            
+            // Buscar respuesta por palabra clave
+            for (const keyword in character.responses) {
+                if (lowerMessage.includes(keyword)) {
+                    const responses = character.responses[keyword];
+                    return responses[Math.floor(Math.random() * responses.length)];
+                }
+            }
+            
+            // Respuesta por defecto
+            return character.responses.default[Math.floor(Math.random() * character.responses.default.length)];
+        }
+
+        // Mostrar/ocultar indicador de escritura
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        // Cambiar personaje
+        characterCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const character = card.dataset.character;
+                
+                // Actualizar selección
+                characterCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                
+                // Cambiar personaje actual
+                currentCharacter = character;
+                charactersChatted.add(character);
+                
+                // Actualizar header del chat
+                const currentChar = document.querySelector('.current-character');
+                currentChar.querySelector('.character-avatar').textContent = characterKnowledge[character].avatar;
+                currentChar.querySelector('h3').textContent = characterKnowledge[character].name;
+                
+                // Mensaje de cambio
+                addMessage(`¡Hola! Soy ${characterKnowledge[character].name}. ¿En qué puedo ayudarte?`, 'bot');
+                updateStats();
+            });
+        });
+
+        // Respuestas rápidas
+        quickReplies.forEach(reply => {
+            reply.addEventListener('click', () => {
+                const message = reply.dataset.message;
+                chatInput.value = message;
+                sendMessage();
+            });
+        });
+
+        // Actualizar estadísticas
+        function updateStats() {
+            messagesSentEl.textContent = messageCount;
+            charactersChattedEl.textContent = charactersChatted.size;
+        }
+
+        // Temporizador del chat
+        function startChatTimer() {
+            setInterval(() => {
+                const now = new Date();
+                const minutes = Math.floor((now - chatStartTime) / 60000);
+                chatTimeEl.textContent = minutes;
+            }, 60000);
+        }
+
+        // Mostrar notificación
+        function showNotification() {
+            const randomFrase = frasesChavo[Math.floor(Math.random() * frasesChavo.length)];
+            notification.textContent = randomFrase;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Auto-ajustar altura del textarea
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Inicializar
+        initializeChat();
+    </script>
+</body>
+</html>

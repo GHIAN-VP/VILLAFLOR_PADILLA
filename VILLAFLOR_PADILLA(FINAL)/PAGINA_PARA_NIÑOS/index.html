@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química Divertida para Niños</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <!-- Fondo animado -->
+    <div class="bubbles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🧪</div>
+            <h1>Química Divertida</h1>
+            <div class="logo-icon">⚗️</div>
+        </div>
+        <p class="subtitle">¡Aprende química jugando!</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="elements.html" class="nav-link"><i class="fas fa-atom"></i> Elementos</a></li>
+            <li><a href="experiments.html" class="nav-link"><i class="fas fa-flask"></i> Experimentos</a></li>
+            <li><a href="juegos.html" class="nav-link"><i class="fas fa-gamepad"></i> Juegos</a></li>
+            <li><a href="aprende.html" class="nav-link"><i class="fas fa-book"></i> Aprende Más</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Bienvenida -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h2>¡Bienvenido Pequeño Científico! <i class="fas fa-rocket"></i></h2>
+                <p class="welcome-text">Descubre el maravilloso mundo de la química a través de juegos, experimentos y actividades súper divertidas.</p>
+                <div class="character-animation">
+                    <div class="scientist-character">
+                        <div class="scientist-head">😊</div>
+                        <div class="scientist-body">👨‍🔬</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actividades Rápidas -->
+        <section class="quick-activities">
+            <h2>Actividades Rápidas <i class="fas fa-bolt"></i></h2>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startQuickGame('memory')">
+                    <div class="activity-icon">🎮</div>
+                    <h3>Memoria Química</h3>
+                    <p>Encuentra las parejas de elementos</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startQuickGame('quiz')">
+                    <div class="activity-icon">❓</div>
+                    <h3>Quiz Rápido</h3>
+                    <p>Responde preguntas divertidas</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startQuickGame('mix')">
+                    <div class="activity-icon">🧪</div>
+                    <h3>Mezcla Elementos</h3>
+                    <p>Crea nuevas sustancias</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laboratorio Virtual -->
+        <section class="virtual-lab">
+            <h2>Mi Primer Laboratorio <i class="fas fa-microscope"></i></h2>
+            <div class="lab-container">
+                <div class="lab-equipment">
+                    <div class="equipment" data-element="H" onclick="addToBeaker('H')">
+                        <div class="element-ball" style="background: var(--color1)">H</div>
+                        <span>Hidrógeno</span>
+                    </div>
+                    <div class="equipment" data-element="O" onclick="addToBeaker('O')">
+                        <div class="element-ball" style="background: var(--color2)">O</div>
+                        <span>Oxígeno</span>
+                    </div>
+                    <div class="equipment" data-element="C" onclick="addToBeaker('C')">
+                        <div class="element-ball" style="background: var(--color3)">C</div>
+                        <span>Carbono</span>
+                    </div>
+                    <div class="equipment" data-element="Na" onclick="addToBeaker('Na')">
+                        <div class="element-ball" style="background: var(--color4)">Na</div>
+                        <span>Sodio</span>
+                    </div>
+                </div>
+                
+                <div class="beaker-container">
+                    <div class="beaker" id="beaker">
+                        <div class="beaker-liquid" id="beakerLiquid"></div>
+                    </div>
+                    <button class="btn-clear" onclick="clearBeaker()">Limpiar</button>
+                </div>
+                
+                <div class="reaction-result" id="reactionResult">
+                    <p>¡Agrega elementos para ver la magia de la química!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Elementos Destacados -->
+        <section class="featured-elements">
+            <h2>Elementos Super Divertidos <i class="fas fa-star"></i></h2>
+            <div class="elements-grid">
+                <div class="element-card" onclick="showElementInfo('H')">
+                    <div class="element-icon" style="background: var(--color1)">💧</div>
+                    <h3>Hidrógeno</h3>
+                    <p>¡El más ligero del universo!</p>
+                </div>
+                <div class="element-card" onclick="showElementInfo('O')">
+                    <div class="element-icon" style="background: var(--color2)">💨</div>
+                    <h3>Oxígeno</h3>
+                    <p>¡Para respirar y vivir!</p>
+                </div>
+                <div class="element-card" onclick="showElementInfo('C')">
+                    <div class="element-icon" style="background: var(--color3)">💎</div>
+                    <h3>Carbono</h3>
+                    <p>¡En todos los seres vivos!</p>
+                </div>
+                <div class="element-card" onclick="showElementInfo('Au')">
+                    <div class="element-icon" style="background: var(--color8)">🌟</div>
+                    <h3>Oro</h3>
+                    <p>¡Brillante y valioso!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>¡La ciencia es divertida! <i class="fas fa-heart"></i></p>
+            <div class="social-icons">
+                <span class="social-icon">🎨</span>
+                <span class="social-icon">🔬</span>
+                <span class="social-icon">🚀</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="elementModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

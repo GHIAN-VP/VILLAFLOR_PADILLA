@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghian Marco Villaflor Padilla - Backend Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-animation">
+                <div class="code-line"></div>
+                <div class="code-line"></div>
+                <div class="code-line"></div>
+            </div>
+            <p>Cargando portafolio...</p>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-text">GMVP</span>
+                <span class="logo-cursor">|</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#sobre-mi" class="nav-link">Sobre Mí</a></li>
+                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                <li><button id="theme-toggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-background">
+            <div class="floating-code">
+                <span>{</span>
+                <span>}</span>
+                <span>&lt;/&gt;</span>
+                <span>;</span>
+                <span>=</span>
+                <span>()</span>
+                <span>[]</span>
+                <span>=></span>
+            </div>
+            <div class="binary-rain"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge">🚀 Backend Developer</div>
+                <h1 class="hero-title">
+                    <span class="title-line">Ghian Marco</span>
+                    <span class="title-line highlight">Villaflor Padilla</span>
+                </h1>
+                <p class="hero-subtitle">Creando el <span class="neon-text">futuro</span> con código</p>
+                <p class="hero-description">
+                    Desarrollador backend especializado en <strong>Python</strong> y <strong>Spring</strong>. 
+                    Transformo ideas en soluciones tecnológicas robustas y escalables. 
+                    Apasionado por la arquitectura de software y las mejores prácticas.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#proyectos" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i>
+                        Contactar
+                    </a>
+                    <a href="#habilidades" class="btn btn-neon">
+                        <i class="fas fa-bolt"></i>
+                        Mis Skills
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-target="10">3</div>
+                        <div class="stat-label">Proyectos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="5">3</div>
+                        <div class="stat-label">Tecnologías</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="2">2</div>
+                        <div class="stat-label">Años+</div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/tu-usuario" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/tu-usuario" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="MI_F.jpg" alt="Ghian Marco Villaflor Padilla" class="profile-image">
+                    <div class="image-glow"></div>
+                    <div class="tech-badge python">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                    </div>
+                    <div class="tech-badge java">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                    </div>
+                    <div class="tech-badge spring">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decorator">//</span>
+                Sobre Mí
+                <span class="title-decorator">//</span>
+            </h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="intro">
+                        ¡Hola! Soy <strong>Ghian Marco Villaflor Padilla</strong>, un apasionado desarrollador backend 
+                        con sede en Perú. Mi journey en el mundo de la programación comenzó hace más de 2 años, 
+                        y desde entonces no he dejado de aprender y crear.
+                    </p>
+                    
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <i class="fas fa-code neon-accent"></i>
+                            <h3>Mi Pasión</h3>
+                            <p>Me encanta resolver problemas complejos a través del código. Cada línea que escribo es un paso hacia soluciones más eficientes y elegantes.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-rocket neon-accent"></i>
+                            <h3>Mi Objetivo</h3>
+                            <p>Contribuir a proyectos innovadores que impacten positivamente en la sociedad mediante tecnología de vanguardia.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-graduation-cap neon-accent"></i>
+                            <h3>Mi Formación</h3>
+                            <p>Estudiante dedicado, siempre en búsqueda de nuevos conocimientos y desafíos en el mundo del desarrollo backend.</p>
+                        </div>
+                    </div>
+
+                    <div class="journey">
+                        <h3>Mi Journey Tecnológico</h3>
+                        <p>
+                            Comencé con <strong>Python</strong>, fascinado por su sintaxis limpia y versatilidad. 
+                            Luego exploré el ecosistema de <strong>Java</strong> y <strong>Spring Framework</strong>, 
+                            donde descubrí el poder de la arquitectura empresarial. Mi experiencia con <strong>MySQL</strong> 
+                            me ha permitido diseñar bases de datos optimizadas y relaciones complejas.
+                        </p>
+                        <p>
+                            Actualmente, me enfoco en crear <strong>APIs RESTful</strong>, 
+                            implementar <strong>patrones de diseño</strong> y seguir las 
+                            <strong>mejores prácticas de desarrollo</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decorator">&lt;</span>
+                Mis Habilidades
+                <span class="title-decorator">/&gt;</span>
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-server neon-blue"></i> Backend</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="skill-icon">
+                                <span>Python</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <div class="skill-percent">85%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="skill-icon">
+                                <span>Java</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="80"></div>
+                            </div>
+                            <div class="skill-percent">80%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring" class="skill-icon">
+                                <span>Spring Framework</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="75"></div>
+                            </div>
+                            <div class="skill-percent">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-database neon-green"></i> Bases de Datos</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-icon">
+                                <span>MySQL</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <div class="skill-percent">85%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="Workbench" class="skill-icon">
+                                <span>MySQL Workbench</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="80"></div>
+                            </div>
+                            <div class="skill-percent">80%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools neon-purple"></i> Herramientas</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-icon">
+                                <span>Git & GitHub</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="90"></div>
+                            </div>
+                            <div class="skill-percent">90%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="skill-icon">
+                                <span>Docker</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="70"></div>
+                            </div>
+                            <div class="skill-percent">70%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <i class="fas fa-code skill-icon custom-icon"></i>
+                                <span>APIs REST</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <div class="skill-percent">85%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decorator">{</span>
+                Mis Proyectos
+                <span class="title-decorator">}</span>
+            </h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Sistema de Seguimiento FUT</h3>
+                        <p>Sistema backend desarrollado con Python y MySQL para el seguimiento y gestión de jugadores de fútbol. Incluye módulos de estadísticas, rendimiento y proyección de talentos.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce API</h3>
+                        <p>API RESTful para plataforma de e-commerce con gestión de usuarios, productos, carrito de compras y procesamiento de pedidos.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">JWT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Sistema de Gestión</h3>
+                        <p>Sistema backend para gestión empresarial con módulos de inventario, ventas y reportes automatizados.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decorator">[</span>
+                Blog & Artículos
+                <span class="title-decorator">]</span>
+            </h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <h3>Mi Experiencia con Python</h3>
+                    <p>Comparto mi journey aprendiendo Python y cómo lo aplico en proyectos reales de backend development.</p>
+                    <a href="#" class="read-more">Leer más →</a>
+                </article>
+                <article class="blog-card">
+                    <h3>Spring Framework para Principiantes</h3>
+                    <p>Guía básica para empezar con Spring Framework y sus principales componentes en el desarrollo backend.</p>
+                    <a href="#" class="read-more">Leer más →</a>
+                </article>
+                <article class="blog-card">
+                    <h3>Buenas Prácticas en MySQL</h3>
+                    <p>Optimización y mejores prácticas para trabajar con bases de datos MySQL en aplicaciones empresariales.</p>
+                    <a href="#" class="read-more">Leer más →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decorator">&lt;</span>
+                Contacto
+                <span class="title-decorator">/&gt;</span>
+            </h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>¡Hablemos!</h3>
+                    <p>¿Tienes un proyecto en mente o quieres colaborar? No dudes en contactarme.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>marcovillaflor2005@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <span>github.com/ghianmvp</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Perú</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Tu Nombre" required>
+                    <input type="email" placeholder="Tu Email" required>
+                    <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Ghian Marco Villaflor Padilla. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre Mí</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

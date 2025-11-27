@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris Mejorado en JavaScript</title>
+  <style>
+    /* Configuración de variables CSS para mantener consistencia */
+    :root {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.5;
+      font-weight: 400;
+      
+      /* Esquema de colores para modo oscuro y claro */
+      color-scheme: dark light;
+      color: rgba(255, 255, 255, 0.87);
+      background-color: #242424;
+      
+      /* Optimizaciones de renderizado */
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Estilos base del cuerpo del documento */
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+    }
+
+    /* Contenedor principal del juego */
+    #game-container {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    /* Panel de información lateral */
+    #game-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 150px;
+    }
+
+    /* Estilos para el canvas del juego */
+    canvas {
+      border: 3px solid #3498db;
+      border-radius: 5px;
+      box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+    }
+
+    /* Estilos para la pantalla de inicio */
+    #start-screen {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.85);
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* Efecto hover para la pantalla de inicio */
+    #start-screen:hover {
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    /* Estilos para el título del juego */
+    #game-title {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #3498db;
+      text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    }
+
+    /* Estilos para los elementos de información del juego */
+    .info-box {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #3498db;
+    }
+
+    /* Estilos para el canvas de la siguiente pieza */
+    #next-piece-canvas {
+      border: 2px solid #3498db;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    /* Estilos para los botones */
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    /* Estilos para la puntuación */
+    #score {
+      font-size: 24px;
+      color: #f1c40f;
+    }
+
+    /* Estilos para el nivel */
+    #level {
+      font-size: 20px;
+      color: #2ecc71;
+    }
+  </style>
+</head>
+<body>
+  <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+  <!-- Título del juego -->
+  <h1 id="game-title">TETRIS</h1>
+  
+  <!-- Contenedor principal del juego -->
+  <div id="game-container">
+    <!-- Canvas principal del juego -->
+    <canvas id="game-board"></canvas>
+    
+    <!-- Panel de información lateral -->
+    <div id="game-info">
+      <!-- Información de puntuación -->
+      <div class="info-box">
+        <strong>Puntuación: <span id="score">0</span></strong>
+      </div>
+      
+      <!-- Información del nivel -->
+      <div class="info-box">
+        <strong>Nivel: <span id="level">1</span></strong>
+      </div>
+      
+      <!-- Información de líneas completadas -->
+      <div class="info-box">
+        <strong>Líneas: <span id="lines">0</span></strong>
+      </div>
+      
+      <!-- Vista previa de la siguiente pieza -->
+      <div class="info-box">
+        <strong>Siguiente pieza:</strong>
+        <canvas id="next-piece-canvas"></canvas>
+      </div>
+      
+      <!-- Controles del juego -->
+      <div class="info-box">
+        <strong>Controles:</strong>
+        <p>← → : Mover</p>
+        <p>↑ : Rotar</p>
+        <p>↓ : Bajar</p>
+        <p>Espacio: Pausa</p>
+      </div>
+      
+      <!-- Botón de pausa -->
+      <button id="pause-btn">Pausa</button>
+    </div>
+  </div>
+  
+  <!-- Pantalla de inicio -->
+  <section id="start-screen">
+    <h2>Haz click para jugar</h2>
+    <p>Usa las flechas para mover y rotar las piezas</p>
+  </section>
+
+  <script>
+    /* ===== CONSTANTES Y CONFIGURACIÓN ===== */
+    
+    // Tamaño de cada bloque en píxeles
+    const BLOCK_SIZE = 25;
+    
+    // Dimensiones del tablero en bloques
+    const BOARD_WIDTH = 10;
+    const BOARD_HEIGHT = 20;
+    
+    // Mapeo de teclas para los movimientos
+    const EVENT_MOVEMENTS = {
+      LEFT: 'ArrowLeft',
+      DOWN: 'ArrowDown',
+      RIGHT: 'ArrowRight',
+      UP: 'ArrowUp',
+      SPACE: ' '
+    };
+    
+    // Colores para las diferentes piezas
+    const PIECE_COLORS = [
+      '#f1c40f',  // Amarillo - Cuadrado
+      '#3498db',  // Azul - Barra
+      '#9b59b6',  // Púrpura - T
+      '#2ecc71',  // Verde - S
+      '#e74c3c',  // Rojo - Z
+      '#e67e22',  // Naranja - L
+      '#1abc9c'   // Turquesa - J
+    ];
+    
+    // Definición de todas las piezas del Tetris
+    const PIECES = [
+      [ // Pieza cuadrada (O)
+        [1, 1],
+        [1, 1]
+      ],
+      [ // Pieza barra (I)
+        [1, 1, 1, 1]
+      ],
+      [ // Pieza T
+        [0, 1, 0],
+        [1, 1, 1]
+      ],
+      [ // Pieza S
+        [1, 1, 0],
+        [0, 1, 1]
+      ],
+      [ // Pieza Z
+        [0, 1, 1],
+        [1, 1, 0]
+      ],
+      [ // Pieza L
+        [1, 0],
+        [1, 0],
+        [1, 1]
+      ],
+      [ // Pieza J
+        [0, 1],
+        [0, 1],
+        [1, 1]
+      ]
+    ];
+    
+    /* ===== VARIABLES GLOBALES DEL JUEGO ===== */
+    
+    // Referencias a elementos del DOM
+    const canvas = document.getElementById('game-board');
+    const nextPieceCanvas = document.getElementById('next-piece-canvas');
+    const context = canvas.getContext('2d');
+    const nextPieceContext = nextPieceCanvas.getContext('2d');
+    const $score = document.getElementById('score');
+    const $lines = document.getElementById('lines');
+    const $level = document.getElementById('level');
+    const $startScreen = document.getElementById('start-screen');
+    const $pauseBtn = document.getElementById('pause-btn');
+    
+    // Audio de fondo
+    const audio = new Audio('https://video.aprendejs.dev/tetris.mp3');
+    
+    // Variables del juego
+    let score = 0;
+    let lines = 0;
+    let level = 1;
+    let gameOver = false;
+    let isPaused = false;
+    let dropCounter = 0;
+    let lastTime = 0;
+    let dropInterval = 1000; // Tiempo inicial de caída (ms)
+    
+    // Configuración de los canvas
+    canvas.width = BLOCK_SIZE * BOARD_WIDTH;
+    canvas.height = BLOCK_SIZE * BOARD_HEIGHT;
+    nextPieceCanvas.width = BLOCK_SIZE * 4;
+    nextPieceCanvas.height = BLOCK_SIZE * 4;
+    
+    // Aplicar escala para que cada unidad en el canvas sea un bloque
+    context.scale(BLOCK_SIZE, BLOCK_SIZE);
+    nextPieceContext.scale(BLOCK_SIZE, BLOCK_SIZE);
+    
+    // Crear el tablero vacío
+    const board = createBoard(BOARD_WIDTH, BOARD_HEIGHT);
+    
+    // Pieza actual y siguiente pieza
+    const piece = {
+      position: { x: 0, y: 0 },
+      shape: [],
+      color: ''
+    };
+    
+    const nextPiece = {
+      shape: [],
+      color: ''
+    };
+    
+    // Inicializar piezas
+    resetPiece();
+    generateNextPiece();
+    
+    /* ===== FUNCIONES DEL JUEGO ===== */
+    
+    // Función para crear un tablero vacío
+    function createBoard(width, height) {
+      return Array(height).fill().map(() => Array(width).fill(0));
+    }
+    
+    // Función para generar una pieza aleatoria
+    function getRandomPiece() {
+      const pieceIndex = Math.floor(Math.random() * PIECES.length);
+      return {
+        shape: PIECES[pieceIndex],
+        color: PIECE_COLORS[pieceIndex]
+      };
+    }
+    
+    // Función para generar la siguiente pieza
+    function generateNextPiece() {
+      const newPiece = getRandomPiece();
+      nextPiece.shape = newPiece.shape;
+      nextPiece.color = newPiece.color;
+      drawNextPiece();
+    }
+    
+    // Función para dibujar la siguiente pieza en el canvas de vista previa
+    function drawNextPiece() {
+      // Limpiar el canvas de vista previa
+      nextPieceContext.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      nextPieceContext.fillRect(0, 0, nextPieceCanvas.width / BLOCK_SIZE, nextPieceCanvas.height / BLOCK_SIZE);
+      
+      // Calcular posición centrada para la pieza
+      const offsetX = (4 - nextPiece.shape[0].length) / 2;
+      const offsetY = (4 - nextPiece.shape.length) / 2;
+      
+      // Dibujar la pieza
+      nextPiece.shape.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value) {
+            nextPieceContext.fillStyle = nextPiece.color;
+            nextPieceContext.fillRect(x + offsetX, y + offsetY, 1, 1);
+            
+            // Añadir bordes para mejor visibilidad
+            nextPieceContext.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            nextPieceContext.lineWidth = 0.1;
+            nextPieceContext.strokeRect(x + offsetX, y + offsetY, 1, 1);
+          }
+        });
+      });
+    }
+    
+    // Función para reiniciar la pieza actual
+    function resetPiece() {
+      // Si hay una siguiente pieza, usarla
+      if (nextPiece.shape.length > 0) {
+        piece.shape = nextPiece.shape;
+        piece.color = nextPiece.color;
+      } else {
+        // Si no, generar una nueva
+        const newPiece = getRandomPiece();
+        piece.shape = newPiece.shape;
+        piece.color = newPiece.color;
+      }
+      
+      // Posición inicial centrada en la parte superior
+      piece.position.x = Math.floor(BOARD_WIDTH / 2) - Math.floor(piece.shape[0].length / 2);
+      piece.position.y = 0;
+      
+      // Generar nueva siguiente pieza
+      generateNextPiece();
+      
+      // Verificar colisión inmediata (game over)
+      if (checkCollision()) {
+        gameOver = true;
+        alert('¡Game Over! Tu puntuación final: ' + score);
+        resetGame();
+      }
+    }
+    
+    // Función para verificar colisiones
+    function checkCollision() {
+      return piece.shape.some((row, y) => {
+        return row.some((value, x) => {
+          return (
+            value !== 0 &&
+            (
+              // Verificar límites del tablero
+              board[y + piece.position.y] === undefined ||
+              board[y + piece.position.y][x + piece.position.x] === undefined ||
+              // Verificar colisión con bloques existentes
+              board[y + piece.position.y][x + piece.position.x] !== 0
+            )
+          );
+        });
+      });
+    }
+    
+    // Función para solidificar la pieza actual en el tablero
+    function solidifyPiece() {
+      piece.shape.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) {
+            // Asegurarse de que estamos dentro de los límites del tablero
+            if (board[y + piece.position.y] && board[y + piece.position.y][x + piece.position.x] !== undefined) {
+              board[y + piece.position.y][x + piece.position.x] = piece.color;
+            }
+          }
+        });
+      });
+      
+      // Eliminar filas completas y reiniciar pieza
+      removeRows();
+      resetPiece();
+    }
+    
+    // Función para eliminar filas completas
+    function removeRows() {
+      const rowsToRemove = [];
+      
+      // Identificar filas completas
+      board.forEach((row, y) => {
+        if (row.every(value => value !== 0)) {
+          rowsToRemove.push(y);
+        }
+      });
+      
+      // Procesar filas completadas
+      if (rowsToRemove.length > 0) {
+        // Eliminar filas completas y añadir nuevas en la parte superior
+        rowsToRemove.forEach(y => {
+          board.splice(y, 1);
+          board.unshift(Array(BOARD_WIDTH).fill(0));
+        });
+        
+        // Actualizar puntuación y líneas
+        const rowsCount = rowsToRemove.length;
+        lines += rowsCount;
+        
+        // Puntuación basada en el número de líneas eliminadas simultáneamente
+        const linePoints = [40, 100, 300, 1200]; // Puntos para 1, 2, 3, 4 líneas
+        score += linePoints[rowsCount - 1] * level;
+        
+        // Actualizar nivel cada 10 líneas
+        level = Math.floor(lines / 10) + 1;
+        
+        // Aumentar velocidad según el nivel
+        dropInterval = Math.max(100, 1000 - (level - 1) * 100);
+        
+        // Actualizar la interfaz
+        updateUI();
+      }
+    }
+    
+    // Función para actualizar la interfaz de usuario
+    function updateUI() {
+      $score.textContent = score;
+      $lines.textContent = lines;
+      $level.textContent = level;
+    }
+    
+    // Función para rotar la pieza actual
+    function rotatePiece() {
+      // Crear matriz rotada
+      const rotated = [];
+      for (let i = 0; i < piece.shape[0].length; i++) {
+        const row = [];
+        for (let j = piece.shape.length - 1; j >= 0; j--) {
+          row.push(piece.shape[j][i]);
+        }
+        rotated.push(row);
+      }
+      
+      // Guardar forma anterior por si hay colisión
+      const previousShape = piece.shape;
+      piece.shape = rotated;
+      
+      // Si hay colisión después de rotar, revertir
+      if (checkCollision()) {
+        piece.shape = previousShape;
+      }
+    }
+    
+    // Función para dibujar el juego
+    function draw() {
+      // Limpiar el canvas
+      context.fillStyle = '#111';
+      context.fillRect(0, 0, canvas.width / BLOCK_SIZE, canvas.height / BLOCK_SIZE);
+      
+      // Dibujar el tablero
+      board.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) {
+            context.fillStyle = value;
+            context.fillRect(x, y, 1, 1);
+            
+            // Añadir efecto de relieve a los bloques
+            context.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            context.lineWidth = 0.1;
+            context.strokeRect(x, y, 1, 1);
+          }
+        });
+      });
+      
+      // Dibujar la pieza actual
+      piece.shape.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) {
+            context.fillStyle = piece.color;
+            context.fillRect(x + piece.position.x, y + piece.position.y, 1, 1);
+            
+            // Añadir efecto de relieve a la pieza actual
+            context.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            context.lineWidth = 0.1;
+            context.strokeRect(x + piece.position.x, y + piece.position.y, 1, 1);
+          }
+        });
+      });
+      
+      // Dibujar una cuadrícula para mejor visibilidad
+      context.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      context.lineWidth = 0.05;
+      for (let x = 0; x < BOARD_WIDTH; x++) {
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, BOARD_HEIGHT);
+        context.stroke();
+      }
+      for (let y = 0; y < BOARD_HEIGHT; y++) {
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(BOARD_WIDTH, y);
+        context.stroke();
+      }
+    }
+    
+    // Función para reiniciar el juego
+    function resetGame() {
+      // Reiniciar variables del juego
+      score = 0;
+      lines = 0;
+      level = 1;
+      gameOver = false;
+      dropInterval = 1000;
+      
+      // Limpiar el tablero
+      for (let y = 0; y < BOARD_HEIGHT; y++) {
+        for (let x = 0; x < BOARD_WIDTH; x++) {
+          board[y][x] = 0;
+        }
+      }
+      
+      // Reiniciar piezas
+      resetPiece();
+      generateNextPiece();
+      
+      // Actualizar la interfaz
+      updateUI();
+    }
+    
+    // Función principal de actualización del juego
+    function update(time = 0) {
+      if (isPaused || gameOver) {
+        window.requestAnimationFrame(update);
+        return;
+      }
+      
+      // Calcular tiempo transcurrido
+      const deltaTime = time - lastTime;
+      lastTime = time;
+      
+      // Actualizar contador de caída
+      dropCounter += deltaTime;
+      
+      // Mover pieza hacia abajo si ha pasado el intervalo
+      if (dropCounter > dropInterval) {
+        piece.position.y++;
+        dropCounter = 0;
+        
+        // Verificar colisión después de mover
+        if (checkCollision()) {
+          piece.position.y--;
+          solidifyPiece();
+        }
+      }
+      
+      // Dibujar el estado actual del juego
+      draw();
+      
+      // Solicitar siguiente frame de animación
+      window.requestAnimationFrame(update);
+    }
+    
+    // Función para pausar/reanudar el juego
+    function togglePause() {
+      isPaused = !isPaused;
+      $pauseBtn.textContent = isPaused ? 'Reanudar' : 'Pausa';
+      
+      if (isPaused) {
+        audio.pause();
+      } else {
+        audio.play();
+      }
+    }
+    
+    /* ===== MANEJADORES DE EVENTOS ===== */
+    
+    // Manejar entrada de teclado
+    document.addEventListener('keydown', event => {
+      if (isPaused && event.key !== EVENT_MOVEMENTS.SPACE) return;
+      
+      switch (event.key) {
+        case EVENT_MOVEMENTS.LEFT:
+          piece.position.x--;
+          if (checkCollision()) piece.position.x++;
+          break;
+          
+        case EVENT_MOVEMENTS.RIGHT:
+          piece.position.x++;
+          if (checkCollision()) piece.position.x--;
+          break;
+          
+        case EVENT_MOVEMENTS.DOWN:
+          piece.position.y++;
+          if (checkCollision()) {
+            piece.position.y--;
+            solidifyPiece();
+          }
+          dropCounter = 0; // Resetear contador para caída más rápida
+          break;
+          
+        case EVENT_MOVEMENTS.UP:
+          rotatePiece();
+          break;
+          
+        case EVENT_MOVEMENTS.SPACE:
+          // Caída instantánea (hard drop)
+          while (!checkCollision()) {
+            piece.position.y++;
+          }
+          piece.position.y--;
+          solidifyPiece();
+          break;
+          
+        case 'p':
+        case 'P':
+          togglePause();
+          break;
+      }
+    });
+    
+    // Manejar clic en la pantalla de inicio
+    $startScreen.addEventListener('click', () => {
+      $startScreen.style.display = 'none';
+      update();
+      audio.volume = 0.1;
+      audio.loop = true;
+      audio.play();
+    });
+    
+    // Manejar clic en el botón de pausa
+    $pauseBtn.addEventListener('click', togglePause);
+    
+    // Dibujar estado inicial
+    draw();
+    drawNextPiece();
+  </script>
+</body>
+</html>

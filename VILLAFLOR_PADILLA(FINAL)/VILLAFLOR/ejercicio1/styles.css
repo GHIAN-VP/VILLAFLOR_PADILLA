@@ -1,0 +1,121 @@
+/* Estilos externos para la sección 3 */
+.seccion-externa {
+    background-color: #d1ecf1; /* Color de fondo usando estilos externos */
+    font-family: 'Georgia', serif; /* Fuente usando estilos externos */
+    font-size: 18px; /* Tamaño de fuente usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    margin: 10px 0; /* Margen usando estilos externos */
+    border-radius: 8px; /* Borde redondeado usando estilos externos */
+    border: 2px solid #17a2b8; /* Borde usando estilos externos */
+}
+
+/* Estilos para el texto con conflicto en la sección 3 */
+.texto-conflicto-externo {
+    color: #2196F3; /* Color de texto usando estilos externos */
+    font-weight: bold; /* Negrita usando estilos externos */
+    font-size: 20px; /* Tamaño de fuente usando estilos externos */
+}
+
+/* Estilos para el título de la sección 3 */
+.seccion-externa h3 {
+    color: #0d47a1; /* Color usando estilos externos */
+    font-size: 24px; /* Tamaño de fuente usando estilos externos */
+    border-bottom: 2px solid #17a2b8; /* Borde inferior usando estilos externos */
+    padding-bottom: 10px; /* Padding inferior usando estilos externos */
+}
+
+/* Estilos para el texto con conflicto de tamaño */
+.texto-tamano-externo {
+    font-size: 18px; /* Tamaño de fuente usando estilos externos */
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente usando estilos externos */
+    line-height: 1.6; /* Altura de línea usando estilos externos */
+    color: #333; /* Color usando estilos externos */
+    background-color: #f9f9f9; /* Color de fondo usando estilos externos */
+    margin: 0; /* Margen usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    max-width: 1200px; /* Ancho máximo usando estilos externos */
+    margin: 0 auto; /* Centrado usando estilos externos */
+}
+
+header {
+    text-align: center; /* Alineación de texto usando estilos externos */
+    margin-bottom: 30px; /* Margen inferior usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    background-color: #2d3436; /* Color de fondo usando estilos externos */
+    color: white; /* Color usando estilos externos */
+    border-radius: 8px; /* Borde redondeado usando estilos externos */
+}
+
+header h1 {
+    margin: 0; /* Margen usando estilos externos */
+    font-size: 2.5rem; /* Tamaño de fuente usando estilos externos */
+}
+
+header p {
+    font-size: 1.2rem; /* Tamaño de fuente usando estilos externos */
+    opacity: 0.9; /* Opacidad usando estilos externos */
+}
+
+.comparativa-conflictos {
+    background-color: white; /* Color de fondo usando estilos externos */
+    padding: 25px; /* Padding usando estilos externos */
+    border-radius: 8px; /* Borde redondeado usando estilos externos */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra usando estilos externos */
+    margin-top: 30px; /* Margen superior usando estilos externos */
+}
+
+.ejemplo-conflicto {
+    background-color: #f8f9fa; /* Color de fondo usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    border-radius: 8px; /* Borde redondeado usando estilos externos */
+    margin: 20px 0; /* Margen usando estilos externos */
+}
+
+.resumen-prioridad {
+    background-color: #e8f5e9; /* Color de fondo usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    border-radius: 8px; /* Borde redondeado usando estilos externos */
+    border-left: 5px solid #4caf50; /* Borde izquierdo usando estilos externos */
+}
+
+.resumen-prioridad ol {
+    padding-left: 20px; /* Padding izquierdo usando estilos externos */
+}
+
+.resumen-prioridad li {
+    margin-bottom: 10px; /* Margen inferior usando estilos externos */
+    padding: 5px; /* Padding usando estilos externos */
+}
+
+footer {
+    text-align: center; /* Alineación de texto usando estilos externos */
+    margin-top: 40px; /* Margen superior usando estilos externos */
+    padding: 20px; /* Padding usando estilos externos */
+    color: #666; /* Color usando estilos externos */
+    border-top: 1px solid #ddd; /* Borde superior usando estilos externos */
+}
+
+/* Estilos para elementos de información adicional */
+.info-adicional {
+    background-color: rgba(255, 255, 255, 0.7); /* Color de fondo usando estilos externos */
+    padding: 15px; /* Padding usando estilos externos */
+    border-radius: 5px; /* Borde redondeado usando estilos externos */
+    margin-top: 15px; /* Margen superior usando estilos externos */
+}
+
+.info-adicional h4 {
+    color: #2d3436; /* Color usando estilos externos */
+    margin-top: 0; /* Margen superior usando estilos externos */
+}
+
+.info-adicional ul {
+    padding-left: 20px; /* Padding izquierdo usando estilos externos */
+}
+
+.info-adicional li {
+    margin-bottom: 5px; /* Margen inferior usando estilos externos */
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Formulario Único de Trámite (FUT)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <div class="container">
+        
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="mb-0">
+                                <i class="fas fa-file-alt me-2"></i> Nuevo Formulario Único de Trámite (FUT)
+                            </h3>
+                            <span class="badge bg-light text-primary" id="fecha-actual">
+                                <i class="fas fa-calendar-alt me-1"></i> 
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="futForm" class="fut-form">
+                            <!-- Sección I: Resumen del pedido -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-clipboard-list me-2"></i> I. RESUMEN DE SU PEDIDO
+                                </h3>
+                                <textarea name="resumen_pedido" class="form-control" rows="3" required>Solicito constancia de notas de la EFSRT del módulo I del programa de estudio Desarrollo de Sistemas de Información</textarea>
+                            </div>
+
+                            <!-- Sección II: Dependencia -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-building me-2"></i> II. DEPENDENCIA O AUTORIDAD A QUIEN SE DIRIGE
+                                </h3>
+                                <input type="text" name="dirigido_a" class="form-control" value="Directora de la IESPPA" required>
+                            </div>
+
+                            <!-- Sección III: Datos del solicitante -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-user-tie me-2"></i> III. DATOS DEL SOLICITANTE
+                                </h3>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Apellido Paterno</label>
+                                        <input type="text" name="apellido_paterno" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Apellido Materno</label>
+                                        <input type="text" name="apellido_materno" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Nombres</label>
+                                    <input type="text" name="nombres" class="form-control" required>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">DNI</label>
+                                        <input type="text" name="dni" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Teléfono</label>
+                                        <input type="tel" name="telefono" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Dirección</label>
+                                    <input type="text" name="direccion" class="form-control" placeholder="Ej: Pasaje Lágrimas Mz L2 Lt 23" required>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Departamento</label>
+                                        <input type="text" name="departamento" class="form-control" value="Ucayali" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Provincia / Distrito</label>
+                                        <input type="text" name="provincia_distrito" class="form-control" value="Padre Abad" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Correo electrónico (opcional)</label>
+                                    <input type="email" name="correo" class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- Sección V: Fundamentación -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-gavel me-2"></i> V. FUNDAMENTACIÓN DEL PEDIDO
+                                </h3>
+                                <textarea name="fundamento" class="form-control" rows="3" required>Que siendo requisito para los trámites del certificado de bachillerato, solicito a usted se me otorgue constancia de notas de los EFSRT del módulo I: Programación de sistemas y seguridad informática.</textarea>
+                            </div>
+
+                            <!-- Firma y fecha -->
+                            <div class="form-section">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Fecha</label>
+                                        <input type="text" name="fecha" class="form-control" id="fecha-input" readonly required>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold">Firma del Usuario</label>
+                                        <div class="firma-placeholder">
+                                            <span class="border-bottom border-dark w-100 pb-1"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" id="cancelarBtn" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-1"></i> Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-1"></i> Enviar FUT
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+        <button id="verRegistrosBtn" class="btn btn-info">
+            <i class="fas fa-list me-1"></i> Ver Registros Guardados
+        </button>
+    </div>
+
+    <!-- Modal para visualizar registros -->
+    <div class="modal fade" id="registrosModal" tabindex="-1" aria-labelledby="registrosModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="registrosModalLabel">
+                        <i class="fas fa-list me-2"></i> Registros de FUT Guardados
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="contenedorRegistros" class="container-fluid">
+                        <!-- Los registros se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container">
+        <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i> FUT guardado correctamente
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scrip.js"></script>
+</body>
+</html>

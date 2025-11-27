@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Más - Química Divertida</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .learning-section {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color2);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .concept-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .concept-card h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .concept-card p {
+            font-size: 1.3rem;
+            color: var(--color5);
+            line-height: 1.6;
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .video-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: scale(1.05);
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, var(--color1), var(--color7));
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .video-info p {
+            font-size: 1.3rem;
+            color: var(--color5);
+        }
+
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .download-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px dashed var(--color3);
+        }
+
+        .download-card:hover {
+            background: var(--color3);
+            color: var(--color5);
+            transform: scale(1.08);
+        }
+
+        .download-card h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .download-card p {
+            font-size: 1.2rem;
+        }
+
+        .fun-facts {
+            background: linear-gradient(135deg, #fff9c4, #ffecb3);
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin: 2rem 0;
+            border: 4px dotted var(--color3);
+        }
+
+        .fact-item {
+            background: white;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            border-left: 6px solid var(--color1);
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .fact-item h3 {
+            color: var(--color4);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .fact-item p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .careers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .career-card {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color9);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .career-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .career-card h3 {
+            color: var(--color9);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .career-card p {
+            font-size: 1.3rem;
+            color: var(--color5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bubbles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">📚</div>
+            <h1>Aprende Más</h1>
+            <div class="logo-icon">🎓</div>
+        </div>
+        <p class="subtitle">Recursos y materiales para seguir aprendiendo</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="elements.html" class="nav-link"><i class="fas fa-atom"></i> Elementos</a></li>
+            <li><a href="experiments.html" class="nav-link"><i class="fas fa-flask"></i> Experimentos</a></li>
+            <li><a href="juegos.html" class="nav-link"><i class="fas fa-gamepad"></i> Juegos</a></li>
+            <li><a href="aprende.html" class="nav-link active"><i class="fas fa-book"></i> Aprende Más</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Introducción -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h2>¡Sigue Explorando el Mundo de la Química! <i class="fas fa-compass"></i></h2>
+                <p class="welcome-text">Encuentra aquí recursos adicionales, videos educativos, materiales descargables y datos curiosos para convertirte en un experto en química.</p>
+                <div class="character-animation">
+                    <div class="scientist-character">
+                        <div class="scientist-head">🤓</div>
+                        <div class="scientist-body">👨‍🔬</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conceptos Básicos -->
+        <section class="learning-section">
+            <h2>Conceptos Básicos de Química <i class="fas fa-graduation-cap"></i></h2>
+            <p style="font-size: 1.4rem; margin-bottom: 2rem; text-align: center;">Repasa los conceptos fundamentales que necesitas saber para entender la química:</p>
+            
+            <div class="concept-cards">
+                <div class="concept-card" onclick="showConceptDetail('atom')">
+                    <div class="concept-icon">⚛️</div>
+                    <h3>¿Qué es un Átomo?</h3>
+                    <p>La partícula más pequeña de un elemento que mantiene sus propiedades químicas. ¡Todo está hecho de átomos!</p>
+                </div>
+                <div class="concept-card" onclick="showConceptDetail('molecule')">
+                    <div class="concept-icon">🔬</div>
+                    <h3>Moléculas</h3>
+                    <p>Grupos de átomos unidos que forman las sustancias. Como H₂O para el agua o O₂ para el oxígeno.</p>
+                </div>
+                <div class="concept-card" onclick="showConceptDetail('reaction')">
+                    <div class="concept-icon">⚡</div>
+                    <h3>Reacciones Químicas</h3>
+                    <p>Cuando las sustancias se transforman en otras nuevas. ¡Como cuando mezclas vinagre y bicarbonato!</p>
+                </div>
+                <div class="concept-card" onclick="showConceptDetail('states')">
+                    <div class="concept-icon">🌡️</div>
+                    <h3>Estados de la Materia</h3>
+                    <p>Sólido, líquido y gaseoso - ¡y hay más! El plasma es el cuarto estado en las estrellas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Educativos -->
+        <section class="learning-section">
+            <h2>Videos Educativos <i class="fas fa-video"></i></h2>
+            <p style="font-size: 1.4rem; margin-bottom: 2rem; text-align: center;">Aprende con estos divertidos videos sobre química:</p>
+            
+            <div class="video-gallery">
+                <div class="video-card" onclick="watchVideo('elementos')">
+                    <div class="video-placeholder">🎥</div>
+                    <div class="video-info">
+                        <h3>Los Elementos Químicos</h3>
+                        <p>Descubre los elementos que forman nuestro mundo y cómo se organizan en la tabla periódica.</p>
+                        <button class="play-btn" style="margin-top: 1rem;">Ver Video</button>
+                    </div>
+                </div>
+                <div class="video-card" onclick="watchVideo('experimentos')">
+                    <div class="video-placeholder">🎥</div>
+                    <div class="video-info">
+                        <h3>Experimentos Seguros</h3>
+                        <p>Experimentos divertidos que puedes hacer en casa con supervisión de un adulto.</p>
+                        <button class="play-btn" style="margin-top: 1rem;">Ver Video</button>
+                    </div>
+                </div>
+                <div class="video-card" onclick="watchVideo('tabla')">
+                    <div class="video-placeholder">🎥</div>
+                    <div class="video-info">
+                        <h3>La Tabla Periódica</h3>
+                        <p>Aprende a leer y entender la tabla periódica de los elementos químicos.</p>
+                        <button class="play-btn" style="margin-top: 1rem;">Ver Video</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materiales Descargables -->
+        <section class="learning-section">
+            <h2>Materiales Descargables <i class="fas fa-download"></i></h2>
+            <p style="font-size: 1.4rem; margin-bottom: 2rem; text-align: center;">Descarga estos recursos para seguir aprendiendo:</p>
+            
+            <div class="downloads-grid">
+                <div class="download-card" onclick="downloadResource('tabla-periodica')">
+                    <h3>Tabla Periódica</h3>
+                    <p>PDF para imprimir y colorear</p>
+                    <div style="font-size: 3rem; margin-top: 1rem;">📄</div>
+                </div>
+                <div class="download-card" onclick="downloadResource('experimentos-casa')">
+                    <h3>Experimentos en Casa</h3>
+                    <p>Guía segura paso a paso</p>
+                    <div style="font-size: 3rem; margin-top: 1rem;">🧪</div>
+                </div>
+                <div class="download-card" onclick="downloadResource('flashcards')">
+                    <h3>Flashcards</h3>
+                    <p>Elementos y símbolos para estudiar</p>
+                    <div style="font-size: 3rem; margin-top: 1rem;">🎴</div>
+                </div>
+                <div class="download-card" onclick="downloadResource('certificado')">
+                    <h3>Certificado</h3>
+                    <p>¡Ya eres un químico junior!</p>
+                    <div style="font-size: 3rem; margin-top: 1rem;">🏆</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Datos Curiosos -->
+        <section class="fun-facts">
+            <h2 style="text-align: center; color: var(--color5); margin-bottom: 2rem; font-size: 2.5rem;">¡Datos Curiosos de Química! <i class="fas fa-lightbulb"></i></h2>
+            <div class="fact-item">
+                <h3>💡 El oro es tan maleable que...</h3>
+                <p>¡Se puede hacer una lámina tan fina que es transparente! Una onza de oro (28 gramos) puede estirarse hasta formar un cable de 80 kilómetros de largo.</p>
+            </div>
+            <div class="fact-item">
+                <h3>🌊 El agua es especial porque...</h3>
+                <p>Es la única sustancia que encontramos naturalmente en los tres estados: sólido (hielo), líquido (agua) y gaseoso (vapor) en nuestro planeta.</p>
+            </div>
+            <div class="fact-item">
+                <h3>💎 El diamante y el grafito...</h3>
+                <p>¡Están hechos del mismo elemento! Ambos son carbono puro, pero organizado de forma diferente en su estructura atómica.</p>
+            </div>
+            <div class="fact-item">
+                <h3>⚡ La electricidad y la química...</h3>
+                <p>Están muy relacionadas. La batería de tu juguete funciona gracias a una reacción química que produce electricidad.</p>
+            </div>
+        </section>
+
+        <!-- Carreras -->
+        <section class="learning-section">
+            <h2>¿Qué Quieres Ser Cuando Grandes? <i class="fas fa-user-graduate"></i></h2>
+            <p style="font-size: 1.4rem; margin-bottom: 2rem; text-align: center;">La química abre las puertas a muchas profesiones emocionantes:</p>
+            
+            <div class="careers-grid">
+                <div class="career-card">
+                    <div class="career-icon">👨‍🔬</div>
+                    <h3>Químico Investigador</h3>
+                    <p>Crea nuevos materiales y descubre nuevos elementos en el laboratorio.</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">👩‍⚕️</div>
+                    <h3>Farmacéutico</h3>
+                    <p>Desarrolla medicamentos que ayudan a las personas a sentirse mejor.</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">👨‍🍳</div>
+                    <h3>Chef Molecular</h3>
+                    <p>Usa la química para crear comidas increíbles y sorprendentes.</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">👩‍🔬</div>
+                    <h3>Científico Ambiental</h3>
+                    <p>Protege nuestro planeta usando la química para limpiar el medio ambiente.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>¡El conocimiento es poder! <i class="fas fa-brain"></i></p>
+            <div class="social-icons">
+                <span class="social-icon">📚</span>
+                <span class="social-icon">🎓</span>
+                <span class="social-icon">🌟</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="learn-script.js"></script>
+</body>
+</html>

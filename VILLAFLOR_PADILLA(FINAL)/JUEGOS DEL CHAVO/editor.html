@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloc de Notas del Chavo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #8b4513;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+            margin-bottom: 30px;
+            border: 4px solid #8b4513;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(90deg, #ff0000, #ffcc00, #008000, #0000ff);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #8b4513;
+            text-shadow: 3px 3px 0 #ffcc00;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8b4513;
+            font-weight: bold;
+        }
+
+        .chavo-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #8b4513;
+        }
+
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 4px solid #8b4513;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        .tool-btn {
+            background: #8b4513;
+            border: 2px solid #ffcc00;
+            color: #ffcc00;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .tool-btn:hover {
+            background: #654321;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .tool-btn.active {
+            background: #ffcc00;
+            color: #8b4513;
+            border-color: #8b4513;
+        }
+
+        #editor {
+            flex: 1;
+            width: 100%;
+            background: #fff9e6;
+            border: 3px solid #ffcc00;
+            border-radius: 15px;
+            padding: 25px;
+            color: #8b4513;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: none;
+            margin-bottom: 20px;
+            font-family: 'Comic Sans MS', cursive;
+            box-shadow: inset 0 0 10px rgba(139, 69, 19, 0.1);
+        }
+
+        #editor:focus {
+            outline: none;
+            border-color: #8b4513;
+            box-shadow: inset 0 0 10px rgba(139, 69, 19, 0.2);
+        }
+
+        .file-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #8b4513;
+            color: #ffcc00;
+            border: 2px solid #ffcc00;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+            background: #654321;
+        }
+
+        .btn-success {
+            background: #228B22;
+            color: white;
+        }
+
+        .btn-accent {
+            background: #ff9900;
+            color: #8b4513;
+        }
+
+        .btn-warning {
+            background: #DC143C;
+            color: white;
+        }
+
+        .file-info {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #ffcc00;
+        }
+
+        .file-info h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .file-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: #ffcc00;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        .stat div {
+            color: #8b4513;
+            font-weight: bold;
+        }
+
+        .saved-files {
+            margin-top: 20px;
+        }
+
+        .saved-files h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .file-item {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ffcc00;
+            text-align: center;
+        }
+
+        .file-item:hover {
+            background: #ffcc00;
+            border-color: #8b4513;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .file-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #8b4513;
+        }
+
+        .file-date {
+            font-size: 0.8rem;
+            color: #654321;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #8b4513;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ffcc00;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid #ffcc00;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #654321;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #8b4513;
+            color: #ffcc00;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border: 2px solid #ffcc00;
+            font-weight: bold;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .vecindad-theme {
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vecindad-theme::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><rect x="10" y="10" width="30" height="40" fill="%238B4513" stroke="%23FFCC00" stroke-width="2"/><rect x="15" y="15" width="8" height="8" fill="%2387CEEB"/><rect x="27" y="15" width="8" height="8" fill="%2387CEEB"/><rect x="60" y="10" width="30" height="40" fill="%238B4513" stroke="%23FFCC00" stroke-width="2"/><rect x="65" y="15" width="8" height="8" fill="%2387CEEB"/><rect x="77" y="15" width="8" height="8" fill="%2387CEEB"/></svg>');
+            background-size: 200px 200px;
+            z-index: -1;
+        }
+
+        .personajes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .personaje {
+            width: 60px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+
+        @media (max-width: 768px) {
+            .file-controls {
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="vecindad-theme">
+    <div class="container">
+        <header>
+            <div class="chavo-icon">🧢</div>
+            <h1>BLOC DE NOTAS DEL CHAVO</h1>
+            <p class="subtitle">¡Escribe tus aventuras en la vecindad!</p>
+            <div class="personajes">
+                <div class="personaje" style="background-image: url('https://i.imgur.com/3JZ3Q2a.png')"></div>
+                <div class="personaje" style="background-image: url('https://i.imgur.com/5X9QY2q.png')"></div>
+                <div class="personaje" style="background-image: url('https://i.imgur.com/7X8QY2q.png')"></div>
+            </div>
+        </header>
+
+        <div class="editor-container">
+            <div class="toolbar">
+                <button class="tool-btn" data-command="bold" title="Negrita">
+                    <i class="fas fa-bold"></i> Negrita
+                </button>
+                <button class="tool-btn" data-command="italic" title="Cursiva">
+                    <i class="fas fa-italic"></i> Cursiva
+                </button>
+                <button class="tool-btn" data-command="underline" title="Subrayado">
+                    <i class="fas fa-underline"></i> Subrayado
+                </button>
+                <div style="width: 2px; background: #ffcc00; margin: 0 10px;"></div>
+                <button class="tool-btn" data-command="insertUnorderedList" title="Lista">
+                    <i class="fas fa-list-ul"></i> Lista
+                </button>
+                <button class="tool-btn" data-command="insertOrderedList" title="Lista numerada">
+                    <i class="fas fa-list-ol"></i> Numerada
+                </button>
+                <div style="width: 2px; background: #ffcc00; margin: 0 10px;"></div>
+                <button class="tool-btn" data-command="formatBlock" data-value="h2" title="Título">
+                    <i class="fas fa-heading"></i> Título
+                </button>
+                <button class="tool-btn" data-command="formatBlock" data-value="p" title="Párrafo">
+                    <i class="fas fa-paragraph"></i> Párrafo
+                </button>
+            </div>
+
+            <div id="editor" contenteditable="true" placeholder="¡Comienza a escribir tus aventuras en la vecindad aquí!">
+¡Bienvenido al Bloc de Notas del Chavo del 8!
+
+# Las Aventuras en la Vecindad
+
+En la famosa vecindad del Chavo, cada día está lleno de aventuras divertidas y situaciones cómicas. Desde las travesuras del Chavo en el barril hasta los regaños de Doña Florinda, ¡nunca hay un momento aburrido!
+
+## Capítulo 1: El Barril del Chavo
+
+El Chavo vivía en el barril número 8, aunque a veces Don Ramón le dejaba quedarse en el departamento 71 cuando hacía frío. Todos los días, el Chavo se despertaba con hambre y salía en busca de algún taco de la señora de los tacos.
+
+**Personajes principales:**
+- El Chavo (¡Fue sin querer queriendo!)
+- Quico (¡Ya lo sé, no me lo digas!)
+- La Chilindrina (¡Papá, papá, papá!)
+- Don Ramón (¡Tengo mucha hambre!)
+- Doña Florinda (¡No me toques, niño malcriado!)
+- El Señor Barriga (¡Tienen que pagar la renta!)
+
+¡Continúa tu historia de la vecindad!
+            </div>
+
+            <div class="file-controls">
+                <button class="btn btn-success" id="saveBtn">
+                    <i class="fas fa-save"></i> Guardar Aventura
+                </button>
+                <button class="btn" id="newBtn">
+                    <i class="fas fa-file"></i> Nueva Aventura
+                </button>
+                <button class="btn btn-accent" id="loadBtn">
+                    <i class="fas fa-folder-open"></i> Cargar Aventura
+                </button>
+                <button class="btn btn-warning" id="downloadBtn">
+                    <i class="fas fa-download"></i> Descargar
+                </button>
+                <button class="btn" id="printBtn">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+
+            <div class="file-info">
+                <h3><i class="fas fa-chart-bar"></i> Estadísticas del Documento</h3>
+                <div class="file-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="charCount">0</div>
+                        <div>Caracteres</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="wordCount">0</div>
+                        <div>Palabras</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="lineCount">0</div>
+                        <div>Líneas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="pageCount">0</div>
+                        <div>Páginas</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="saved-files">
+                <h3><i class="fas fa-history"></i> Aventuras Guardadas</h3>
+                <div class="file-list" id="fileList">
+                    <!-- Las aventuras guardadas aparecerán aquí -->
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Inicio</a>
+
+            <a href="chat.html" class="nav-btn"><i class="fas fa-comments"></i> Ir al Chat</a>
+            <a href="votacion.html" class="nav-btn"><i class="fas fa-poll"></i> Ir a Votación</a>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        ¡Se me chispoteó! Operación completada
+    </div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        const charCount = document.getElementById('charCount');
+        const wordCount = document.getElementById('wordCount');
+        const lineCount = document.getElementById('lineCount');
+        const pageCount = document.getElementById('pageCount');
+        const fileList = document.getElementById('fileList');
+        const notification = document.getElementById('notification');
+
+        // Frases del Chavo para notificaciones
+        const frasesChavo = [
+            "¡Se me chispoteó! Operación completada",
+            "¡Fue sin querer queriendo! Guardado exitoso",
+            "¡Eso, eso, eso! Todo salió bien",
+            "¡No contaban con mi astucia! Acción realizada",
+            "¡Ta, ta, ta, ta! Proceso terminado"
+        ];
+
+        // Configurar botones de formato
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const command = btn.dataset.command;
+                const value = btn.dataset.value;
+                
+                if (command === 'formatBlock') {
+                    document.execCommand(command, false, value);
+                } else {
+                    document.execCommand(command, false, null);
+                }
+                
+                // Resaltar botón activo
+                btn.classList.toggle('active');
+                setTimeout(() => btn.classList.remove('active'), 300);
+                
+                editor.focus();
+            });
+        });
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const text = editor.innerText;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lines = text.split('\n').length;
+            const pages = Math.ceil(text.length / 2000);
+            
+            charCount.textContent = text.length;
+            wordCount.textContent = words;
+            lineCount.textContent = lines;
+            pageCount.textContent = pages;
+        }
+
+        editor.addEventListener('input', updateStats);
+        updateStats();
+
+        // Guardar aventura
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const content = editor.innerHTML;
+            const title = prompt('Nombre de la aventura:', `Aventura_${new Date().getTime()}`);
+            
+            if (title) {
+                const stories = JSON.parse(localStorage.getItem('chavoStories') || '{}');
+                stories[title] = {
+                    content: content,
+                    date: new Date().toLocaleString(),
+                    wordCount: wordCount.textContent
+                };
+                
+                localStorage.setItem('chavoStories', JSON.stringify(stories));
+                showNotification();
+                loadFileList();
+            }
+        });
+
+        // Nueva aventura
+        document.getElementById('newBtn').addEventListener('click', () => {
+            if (confirm('¿Estás seguro de que quieres empezar una nueva aventura? Se perderán los cambios no guardados.')) {
+                editor.innerHTML = '<p>¡Comienza tu nueva aventura en la vecindad aquí!</p>';
+                updateStats();
+                showNotification();
+            }
+        });
+
+        // Cargar aventuras guardadas
+        function loadFileList() {
+            const stories = JSON.parse(localStorage.getItem('chavoStories') || '{}');
+            fileList.innerHTML = '';
+            
+            Object.entries(stories).forEach(([name, data]) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-name">${name}</div>
+                    <div class="file-date">${data.date}</div>
+                    <div style="font-size: 0.8rem; color: #654321;">${data.wordCount} palabras</div>
+                `;
+                
+                fileItem.addEventListener('click', () => {
+                    editor.innerHTML = data.content;
+                    updateStats();
+                    showNotification();
+                });
+                
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        // Cargar lista al iniciar
+        loadFileList();
+
+        // Descargar aventura
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const text = editor.innerText;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `aventura_chavo_${new Date().getTime()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotification();
+        });
+
+        // Imprimir
+        document.getElementById('printBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Mostrar notificación con frase aleatoria del Chavo
+        function showNotification() {
+            const randomFrase = frasesChavo[Math.floor(Math.random() * frasesChavo.length)];
+            notification.textContent = randomFrase;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto-guardado cada 30 segundos
+        setInterval(() => {
+            const content = editor.innerHTML;
+            if (content.length > 50) {
+                localStorage.setItem('chavoAutoSave', content);
+            }
+        }, 30000);
+
+        // Cargar auto-guardado al iniciar
+        const autoSave = localStorage.getItem('chavoAutoSave');
+        if (autoSave && confirm('¿Quieres recuperar el auto-guardado de tu última sesión en la vecindad?')) {
+            editor.innerHTML = autoSave;
+            updateStats();
+        }
+    </script>
+</body>
+</html>

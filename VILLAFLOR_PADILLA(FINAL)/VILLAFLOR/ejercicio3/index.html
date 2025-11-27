@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema Dinámico - Prioridad de Estilos</title>
+    
+    <!-- Hoja de estilos externa por defecto (tema claro) -->
+    <link rel="stylesheet" href="claro.css" id="tema-css">
+    
+    <!-- Hoja de estilos interna que sobrescribe algunos estilos -->
+    <style>
+        /* Estilos internos que sobrescriben el tema externo */
+        
+        /* Sobrescribir colores de encabezados */
+        h1, h2, h3, h4 {
+            color: #2c3e50 !important;
+            border-bottom: 3px solid #3498db !important;
+            padding-bottom: 10px !important;
+            margin-bottom: 20px !important;
+        }
+        
+        /* Sobrescribir estilos de tarjetas */
+        .tarjeta {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+            border: 2px solid #e9ecef !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .tarjeta:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important;
+        }
+        
+        /* Sobrescribir estilos de navegación */
+        .nav-principal {
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%) !important;
+            border-radius: 10px !important;
+        }
+        
+        .nav-principal a {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+        }
+        
+        .nav-principal a:hover {
+            background-color: rgba(255,255,255,0.2) !important;
+            border-radius: 5px !important;
+        }
+        
+        /* Sobrescribir estilos de botones base */
+        .btn-base {
+            border-radius: 25px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1px !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        /* Estilos para modo de demostración */
+        .demo-prioridad {
+            background: #fff3cd !important;
+            border: 2px dashed #ffc107 !important;
+            border-left: 6px solid #ffc107 !important;
+        }
+        
+        .info-prioridad {
+            background: #d1ecf1 !important;
+            border: 2px dashed #17a2b8 !important;
+            border-left: 6px solid #17a2b8 !important;
+        }
+        
+        /* Sobrescribir estilos del footer */
+        footer {
+            border-top: 3px solid #3498db !important;
+            margin-top: 40px !important;
+            padding-top: 20px !important;
+        }
+
+        /* Botones con estilos internos */
+        .btn-interno {
+            background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            margin: 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(243,156,18,0.3);
+        }
+
+        .btn-interno:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243,156,18,0.4);
+        }
+    </style>
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <div class="contenedor">
+        <!-- Header con controles de tema -->
+        <header class="header-principal">
+            <div class="logo">
+                <h1 style="color: #e74c3c; font-size: 2.5rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    🌈 Tema Dinámico
+                </h1>
+                <p style="color: #7f8c8d; font-size: 1.1rem; margin: 5px 0 0 0;">
+                    Demostración de Prioridad de Estilos CSS
+                </p>
+            </div>
+            
+            <div class="controles-tema">
+                <button class="btn-tema activo" data-tema="claro" 
+                        style="background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%); color: white; padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin: 0 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                    ☀️ Tema Claro
+                </button>
+                <button class="btn-tema" data-tema="oscuro" 
+                        style="background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); color: white; padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin: 0 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                    🌙 Tema Oscuro
+                </button>
+                <button class="btn-tema" data-tema="auto" 
+                        style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); color: white; padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin: 0 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                    🔄 Auto
+                </button>
+            </div>
+        </header>
+
+        <!-- Navegación principal -->
+        <nav class="nav-principal">
+            <a href="#inicio" style="padding: 15px 20px; display: inline-block; transition: all 0.3s ease;">Inicio</a>
+            <a href="#demostracion" style="padding: 15px 20px; display: inline-block; transition: all 0.3s ease;">Demostración</a>
+            <a href="#prioridad" style="padding: 15px 20px; display: inline-block; transition: all 0.3s ease;">Prioridad</a>
+            <a href="#acerca" style="padding: 15px 20px; display: inline-block; transition: all 0.3s ease;">Acerca de</a>
+        </nav>
+
+        <main class="contenido-principal">
+            <!-- Sección de introducción -->
+            <section id="inicio" class="seccion">
+                <div class="tarjeta">
+                    <h2>🎨 Sistema de Temas Dinámicos</h2>
+                    <p>Esta página demuestra cómo cambiar entre temas claro y oscuro usando JavaScript para alternar archivos CSS externos, mientras se mantienen estilos en línea para elementos destacados.</p>
+                    
+                    <div class="alerta-destacada" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 6px solid #c0392b; box-shadow: 0 4px 15px rgba(255,107,107,0.3);">
+                        <h3 style="color: white; margin-top: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">⚠️ Elemento con Estilos en Línea</h3>
+                        <p style="margin: 0; opacity: 0.9;">Este elemento mantiene su apariencia sin importar el tema seleccionado, gracias a los estilos en línea.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de demostración -->
+            <section id="demostracion" class="seccion">
+                <h2>🔍 Demostración de Prioridad</h2>
+                
+                <div class="grid-demo">
+                    <div class="tarjeta demo-prioridad">
+                        <h3>Estilos Internos con !important</h3>
+                        <p>Este elemento usa estilos internos con <code>!important</code> que sobrescriben los estilos externos del tema.</p>
+                        <ul>
+                            <li>Color de fondo amarillo claro</li>
+                            <li>Borde punteado naranja</li>
+                            <li>Se mantiene consistente entre temas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tarjeta" style="background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%); border: 3px solid #4CAF50; padding: 20px; border-radius: 15px; box-shadow: 0 6px 20px rgba(76,175,80,0.2);">
+                        <h3 style="color: #1b5e20; border-bottom: 2px solid #4CAF50; padding-bottom: 10px;">Estilos en Línea</h3>
+                        <p style="color: #2e7d32;">Este elemento tiene estilos en línea que tienen máxima prioridad y no cambian con el tema.</p>
+                        <div style="background: rgba(255,255,255,0.7); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                            <p style="margin: 0; color: #1b5e20; font-style: italic;">"Los estilos en línea siempre ganan en la cascada CSS"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta info-prioridad">
+                        <h3>Información de Prioridad</h3>
+                        <p>Orden de prioridad CSS (de mayor a menor):</p>
+                        <ol>
+                            <li><strong>Estilos en línea</strong> (style attribute)</li>
+                            <li><strong>Estilos internos</strong> con !important</li>
+                            <li><strong>Estilos externos</strong> con !important</li>
+                            <li>Estilos internos normales</li>
+                            <li>Estilos externos normales</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de elementos interactivos -->
+            <section id="prioridad" class="seccion">
+                <h2>🎯 Elementos con Estilos Mixtos</h2>
+                
+                <div class="elementos-interactivos">
+                    <div class="grupo-botones">
+                        <h4>Botones con Diferentes Estilos</h4>
+                        
+                        <button class="btn-base" 
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; border: none; margin: 10px; box-shadow: 0 4px 15px rgba(102,126,234,0.3);">
+                            Botón con Estilos en Línea
+                        </button>
+                        
+                        <button class="btn-base btn-externo">
+                            Botón con Estilos Externos
+                        </button>
+                        
+                        <button class="btn-interno">
+                            Botón con Estilos Internos
+                        </button>
+                    </div>
+                    
+                    <div class="tarjeta" style="margin-top: 30px;">
+                        <h4>Alerta Persistente</h4>
+                        <div class="alerta-urgente" style="background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); color: #2d3436; padding: 25px; border-radius: 12px; border: 4px solid #e84393; text-align: center; font-weight: bold; font-size: 1.1em; box-shadow: 0 8px 25px rgba(253,121,168,0.4);">
+                            🚨 Esta alerta usa estilos en línea y mantiene su apariencia en todos los temas
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de código -->
+            <section id="acerca" class="seccion">
+                <h2>💻 Cómo Funciona</h2>
+                
+                <div class="tarjeta">
+                    <h4>JavaScript para Cambio de Tema</h4>
+                    <div style="background: #2d3436; color: #dfe6e9; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; margin: 15px 0;">
+                        <code>
+// Cambiar tema con JavaScript<br>
+function cambiarTema(nombreTema) {<br>
+&nbsp;&nbsp;const linkTema = document.getElementById('tema-css');<br>
+&nbsp;&nbsp;linkTema.href = nombreTema + '.css';<br>
+&nbsp;&nbsp;localStorage.setItem('tema', nombreTema);<br>
+}
+                        </code>
+                    </div>
+                    
+                    <div class="info-adicional" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h4 style="color: white; margin-top: 0;">📚 Resumen de Estilos Aplicados</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5 style="color: white; margin: 0 0 10px 0;">Estilos Externos</h5>
+                                <p style="margin: 0; font-size: 0.9em;">Tema base (colores, fuentes, layout)</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5 style="color: white; margin: 0 0 10px 0;">Estilos Internos</h5>
+                                <p style="margin: 0; font-size: 0.9em;">Sobrescriben con !important</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5 style="color: white; margin: 0 0 10px 0;">Estilos en Línea</h5>
+                                <p style="margin: 0; font-size: 0.9em;">Máxima prioridad, elementos clave</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+           
+        </footer>
+    </div>
+
+    <script>
+        // Sistema de cambio de tema
+        document.addEventListener('DOMContentLoaded', function() {
+            const botonesTema = document.querySelectorAll('.btn-tema');
+            const linkTema = document.getElementById('tema-css');
+            
+            // Cargar tema guardado o detectar preferencia del sistema
+            const temaGuardado = localStorage.getItem('tema');
+            const preferenciaSistema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+            const temaInicial = temaGuardado || 'auto';
+            
+            function aplicarTema(tema) {
+                if (tema === 'auto') {
+                    tema = preferenciaSistema;
+                }
+                
+                linkTema.href = tema + '.css';
+                localStorage.setItem('tema', tema);
+                
+                // Actualizar botones activos
+                botonesTema.forEach(btn => {
+                    btn.classList.remove('activo');
+                    if (btn.dataset.tema === tema) {
+                        btn.classList.add('activo');
+                    }
+                });
+                
+                // Actualizar texto del botón auto
+                const btnAuto = document.querySelector('[data-tema="auto"]');
+                btnAuto.textContent = `🔄 Auto (${preferenciaSistema})`;
+            }
+            
+            // Configurar event listeners
+            botonesTema.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    aplicarTema(this.dataset.tema);
+                });
+            });
+            
+            // Escuchar cambios en la preferencia del sistema
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (localStorage.getItem('tema') === 'auto') {
+                    aplicarTema('auto');
+                }
+            });
+            
+            // Aplicar tema inicial
+            aplicarTema(temaInicial);
+            
+            // Efectos interactivos para elementos con estilos en línea
+            document.querySelectorAll('[style]').forEach(elemento => {
+                if (elemento.style.background && elemento.style.background.includes('gradient')) {
+                    elemento.addEventListener('mouseenter', function() {
+                        this.style.transform = 'scale(1.02)';
+                        this.style.transition = 'transform 0.3s ease';
+                    });
+                    
+                    elemento.addEventListener('mouseleave', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

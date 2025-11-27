@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa de Estilos CSS</title>
+    
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Hoja de estilos interna -->
+    <style>
+        /* Estilos para la sección 2 */
+        .seccion-interna {
+            background-color: #e0f7fa; /* Color de fondo usando estilos internos */
+            font-family: 'Courier New', monospace; /* Fuente usando estilos internos */
+            font-size: 18px; /* Tamaño de fuente usando estilos internos */
+            padding: 20px; /* Padding usando estilos internos */
+            margin: 10px 0; /* Margen usando estilos internos */
+            border-radius: 8px; /* Borde redondeado usando estilos internos */
+            border: 2px solid #00838f; /* Borde usando estilos internos */
+        }
+        
+        /* Estilos para el texto con conflicto en la sección 2 */
+        .texto-conflicto-interno {
+            color: #d81b60; /* Color de texto usando estilos internos */
+            font-weight: bold; /* Negrita usando estilos internos */
+            font-size: 20px; /* Tamaño de fuente usando estilos internos */
+        }
+        
+        /* Estilos para el título de la sección 2 */
+        .seccion-interna h3 {
+            color: #00695c; /* Color usando estilos internos */
+            font-size: 24px; /* Tamaño de fuente usando estilos internos */
+            border-bottom: 2px solid #00838f; /* Borde inferior usando estilos internos */
+            padding-bottom: 10px; /* Padding inferior usando estilos internos */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Comparativa de Estilos CSS</h1>
+        <p>Esta página demuestra los tres tipos de estilos CSS y su prioridad en la cascada</p>
+    </header>
+    
+    <main>
+        <!-- Sección 1: Estilos en línea -->
+        <div class="seccion" style="background-color: #ffeaa7; font-family: Arial, sans-serif; font-size: 18px; padding: 20px; margin: 10px 0; border-radius: 8px; border: 2px solid #fdcb6e;">
+            <h3 style="color: #2d3436; font-size: 24px; margin-bottom: 15px; border-bottom: 2px solid #fdcb6e; padding-bottom: 10px;">Sección 1: Estilos en línea</h3>
+            <p style="color: #636e72; line-height: 1.6;">
+                Esta sección utiliza <strong>estilos en línea</strong> para definir su apariencia. 
+                Los estilos en línea se aplican directamente a los elementos HTML usando el atributo <code>style</code>.
+            </p>
+            <p style="color: #e17055; font-weight: bold; font-size: 20px;">
+                Este texto tiene un color definido por estilos en línea.
+            </p>
+            <div style="background-color: #fab1a0; padding: 15px; border-radius: 5px; margin-top: 15px;">
+                <h4 style="color: #d63031; margin-top: 0;">Ventajas de los estilos en línea:</h4>
+                <ul style="color: #636e72;">
+                    <li>Máxima prioridad en la cascada CSS</li>
+                    <li>Fáciles de aplicar rápidamente</li>
+                    <li>Útiles para estilos específicos que no se reutilizarán</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Sección 2: Estilos internos -->
+        <div class="seccion-interna">
+            <h3>Sección 2: Estilos internos</h3>
+            <p>
+                Esta sección utiliza <strong>estilos internos</strong> (definidos en la etiqueta <code>&lt;style&gt;</code> del documento).
+                Los estilos internos se aplican a todos los elementos que coincidan con los selectores especificados.
+            </p>
+            <p class="texto-conflicto-interno">
+                Este texto tiene un color definido por estilos internos.
+            </p>
+            <div class="info-adicional">
+                <h4>Ventajas de los estilos internos:</h4>
+                <ul>
+                    <li>Se aplican a múltiples elementos sin repetir código</li>
+                    <li>Mayor organización que los estilos en línea</li>
+                    <li>Útiles para estilos específicos de una sola página</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Sección 3: Estilos externos -->
+        <div class="seccion-externa">
+            <h3>Sección 3: Estilos externos</h3>
+            <p>
+                Esta sección utiliza <strong>estilos externos</strong> (definidos en un archivo CSS separado).
+                Los estilos externos se enlazan mediante la etiqueta <code>&lt;link&gt;</code> en el <code>&lt;head&gt;</code> del documento.
+            </p>
+            <p class="texto-conflicto-externo">
+                Este texto tiene un color definido por estilos externos.
+            </p>
+            <div class="info-adicional">
+                <h4>Ventajas de los estilos externos:</h4>
+                <ul>
+                    <li>Máxima reutilización entre páginas</li>
+                    <li>Mejor organización y separación de concerns</li>
+                    <li>Permiten caching del navegador para mejor rendimiento</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Sección de comparativa de conflictos -->
+        <div class="comparativa-conflictos">
+            <h2>Desafío Extra: Resolución de Conflictos</h2>
+            <p>En esta sección, los tres tipos de estilos definen propiedades en conflicto para observar cuál tiene prioridad.</p>
+            
+            <div class="ejemplo-conflicto">
+                <h3>Conflicto de Color de Texto</h3>
+                
+                <!-- Elemento con los tres tipos de estilos en conflicto -->
+                <p class="texto-conflicto-externo texto-conflicto-interno" 
+                   style="color: #e17055; padding: 15px; background-color: #f5f5f5; border-radius: 5px;">
+                    <strong>Este texto tiene definido su color por:</strong><br>
+                    - Estilos externos: azul (#2196F3)<br>
+                    - Estilos internos: rosa (#D81B60)<br>
+                    - Estilos en línea: naranja (#E17055)<br><br>
+                    <strong>Resultado:</strong> El color naranja (estilos en línea) tiene prioridad.
+                </p>
+                
+                <h3>Conflicto de Tamaño de Fuente</h3>
+                
+                <!-- Elemento con los tres tipos de estilos en conflicto -->
+                <p class="texto-tamano-externo texto-tamano-interno" 
+                   style="font-size: 22px; padding: 15px; background-color: #f5f5f5; border-radius: 5px;">
+                    <strong>Este texto tiene definido su tamaño por:</strong><br>
+                    - Estilos externos: 18px<br>
+                    - Estilos internos: 20px<br>
+                    - Estilos en línea: 22px<br><br>
+                    <strong>Resultado:</strong> El tamaño 22px (estilos en línea) tiene prioridad.
+                </p>
+            </div>
+            
+            <div class="resumen-prioridad">
+                <h3>Orden de Prioridad en CSS (de mayor a menor):</h3>
+                <ol>
+                    <li><strong>Estilos en línea</strong> (atributo style)</li>
+                    <li><strong>Estilos internos</strong> (etiqueta &lt;style&gt;)</li>
+                    <li><strong>Estilos externos</strong> (archivos .css enlazados)</li>
+                    <li>Estilos por defecto del navegador</li>
+                </ol>
+                <p><em>Nota: La regla <code>!important</code> puede alterar este orden, dándole máxima prioridad.</em></p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+
+    </footer>
+</body>
+</html>

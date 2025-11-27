@@ -1,0 +1,208 @@
+/* Estilos externos GMVP para el layout general del formulario */
+
+/* Contenedor principal GMVP */
+.gmvp-contenedor {
+    max-width: 800px; /* Ancho máximo usando estilos externos GMVP */
+    margin: 0 auto; /* Centrado usando estilos externos GMVP */
+    padding: 20px; /* Padding usando estilos externos GMVP */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente usando estilos externos GMVP */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Fondo gradiente usando estilos externos GMVP */
+    min-height: 100vh; /* Altura mínima usando estilos externos GMVP */
+}
+
+/* Header GMVP */
+.gmvp-header {
+    text-align: center; /* Alineación de texto usando estilos externos GMVP */
+    margin-bottom: 30px; /* Margen inferior usando estilos externos GMVP */
+    color: white; /* Color usando estilos externos GMVP */
+}
+
+.gmvp-titulo {
+    font-size: 2.5rem; /* Tamaño de fuente usando estilos externos GMVP */
+    margin-bottom: 10px; /* Margen inferior usando estilos externos GMVP */
+    font-weight: 700; /* Peso de fuente usando estilos externos GMVP */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Sombra de texto usando estilos externos GMVP */
+}
+
+.gmvp-descripcion {
+    font-size: 1.1rem; /* Tamaño de fuente usando estilos externos GMVP */
+    opacity: 0.9; /* Opacidad usando estilos externos GMVP */
+}
+
+/* Main content GMVP */
+.gmvp-main {
+    background: white; /* Color de fondo usando estilos externos GMVP */
+    border-radius: 15px; /* Borde redondeado usando estilos externos GMVP */
+    padding: 30px; /* Padding usando estilos externos GMVP */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Sombra usando estilos externos GMVP */
+}
+
+/* Formulario GMVP */
+.gmvp-formulario {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    flex-direction: column; /* Dirección de flex usando estilos externos GMVP */
+    gap: 25px; /* Gap usando estilos externos GMVP */
+}
+
+/* Fieldset GMVP */
+.gmvp-fieldset {
+    border: 2px solid #e8e8e8; /* Borde usando estilos externos GMVP */
+    border-radius: 10px; /* Borde redondeado usando estilos externos GMVP */
+    padding: 25px; /* Padding usando estilos externos GMVP */
+    background-color: #f8f9fa; /* Color de fondo usando estilos externos GMVP */
+    transition: all 0.3s ease; /* Transición usando estilos externos GMVP */
+}
+
+.gmvp-fieldset:hover {
+    border-color: #667eea; /* Color de borde al hover usando estilos externos GMVP */
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1); /* Sombra al hover usando estilos externos GMVP */
+}
+
+.gmvp-leyenda {
+    font-weight: 700; /* Peso de fuente usando estilos externos GMVP */
+    color: #333; /* Color usando estilos externos GMVP */
+    font-size: 1.2rem; /* Tamaño de fuente usando estilos externos GMVP */
+    padding: 0 15px; /* Padding usando estilos externos GMVP */
+    background: white; /* Color de fondo usando estilos externos GMVP */
+    border-radius: 20px; /* Borde redondeado usando estilos externos GMVP */
+    border: 2px solid #667eea; /* Borde usando estilos externos GMVP */
+}
+
+/* Grupo de campos doble GMVP */
+.gmvp-grupo-doble {
+    display: grid; /* Display grid usando estilos externos GMVP */
+    grid-template-columns: 1fr 1fr; /* Grid template columns usando estilos externos GMVP */
+    gap: 20px; /* Gap usando estilos externos GMVP */
+}
+
+@media (max-width: 768px) {
+    .gmvp-grupo-doble {
+        grid-template-columns: 1fr; /* Una columna en móviles usando estilos externos GMVP */
+    }
+}
+
+/* Grupo de botones GMVP */
+.gmvp-grupo-botones {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    justify-content: center; /* Justify-content usando estilos externos GMVP */
+    gap: 15px; /* Gap usando estilos externos GMVP */
+    margin-top: 20px; /* Margen superior usando estilos externos GMVP */
+    flex-wrap: wrap; /* Flex wrap usando estilos externos GMVP */
+}
+
+/* Radio buttons y checkboxes GMVP */
+.gmvp-grupo-radio {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    gap: 20px; /* Gap usando estilos externos GMVP */
+    margin-top: 10px; /* Margen superior usando estilos externos GMVP */
+    flex-wrap: wrap; /* Flex wrap usando estilos externos GMVP */
+}
+
+.gmvp-radio-label,
+.gmvp-checkbox-label {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    align-items: center; /* Align items usando estilos externos GMVP */
+    gap: 8px; /* Gap usando estilos externos GMVP */
+    cursor: pointer; /* Cursor usando estilos externos GMVP */
+    font-weight: 500; /* Peso de fuente usando estilos externos GMVP */
+    color: #555; /* Color usando estilos externos GMVP */
+}
+
+.gmvp-radio,
+.gmvp-checkbox {
+    margin: 0; /* Margen usando estilos externos GMVP */
+}
+
+/* Panel de información GMVP */
+.gmvp-info-panel {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); /* Fondo gradiente usando estilos externos GMVP */
+    color: white; /* Color usando estilos externos GMVP */
+    padding: 20px; /* Padding usando estilos externos GMVP */
+    border-radius: 10px; /* Borde redondeado usando estilos externos GMVP */
+    margin-top: 30px; /* Margen superior usando estilos externos GMVP */
+    text-align: center; /* Alineación de texto usando estilos externos GMVP */
+}
+
+.gmvp-info-titulo {
+    margin-bottom: 15px; /* Margen inferior usando estilos externos GMVP */
+    font-size: 1.3rem; /* Tamaño de fuente usando estilos externos GMVP */
+}
+
+.gmvp-estilos-lista {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    justify-content: center; /* Justify-content usando estilos externos GMVP */
+    gap: 20px; /* Gap usando estilos externos GMVP */
+    flex-wrap: wrap; /* Flex wrap usando estilos externos GMVP */
+}
+
+.gmvp-estilo-item {
+    display: flex; /* Display flex usando estilos externos GMVP */
+    align-items: center; /* Align items usando estilos externos GMVP */
+    gap: 8px; /* Gap usando estilos externos GMVP */
+    background: rgba(255, 255, 255, 0.2); /* Color de fondo usando estilos externos GMVP */
+    padding: 10px 15px; /* Padding usando estilos externos GMVP */
+    border-radius: 8px; /* Borde redondeado usando estilos externos GMVP */
+    backdrop-filter: blur(10px); /* Filtro de desenfoque usando estilos externos GMVP */
+}
+
+.gmvp-estilo-color {
+    width: 20px; /* Ancho usando estilos externos GMVP */
+    height: 20px; /* Alto usando estilos externos GMVP */
+    border-radius: 50%; /* Borde redondeado usando estilos externos GMVP */
+    border: 2px solid white; /* Borde usando estilos externos GMVP */
+}
+
+.gmvp-externo {
+    background: #667eea; /* Color de fondo usando estilos externos GMVP */
+}
+
+.gmvp-interno {
+    background: #4CAF50; /* Color de fondo usando estilos externos GMVP */
+}
+
+.gmvp-en-linea {
+    background: #FF9800; /* Color de fondo usando estilos externos GMVP */
+}
+
+/* Estados de campos GMVP */
+.gmvp-campo-activo {
+    position: relative; /* Posición relativa usando estilos externos GMVP */
+}
+
+.gmvp-campo-activo::before {
+    content: ""; /* Contenido usando estilos externos GMVP */
+    position: absolute; /* Posición absoluta usando estilos externos GMVP */
+    top: -2px; /* Posición superior usando estilos externos GMVP */
+    left: -2px; /* Posición izquierda usando estilos externos GMVP */
+    right: -2px; /* Posición derecha usando estilos externos GMVP */
+    bottom: -2px; /* Posición inferior usando estilos externos GMVP */
+    border: 2px solid #667eea; /* Borde usando estilos externos GMVP */
+    border-radius: 10px; /* Borde redondeado usando estilos externos GMVP */
+    pointer-events: none; /* Sin eventos de puntero usando estilos externos GMVP */
+    animation: gmvp-pulse 2s infinite; /* Animación usando estilos externos GMVP */
+}
+
+@keyframes gmvp-pulse {
+    0% { opacity: 0.7; } /* Opacidad inicial usando estilos externos GMVP */
+    50% { opacity: 0.3; } /* Opacidad media usando estilos externos GMVP */
+    100% { opacity: 0.7; } /* Opacidad final usando estilos externos GMVP */
+}
+
+/* Responsive design GMVP */
+@media (max-width: 768px) {
+    .gmvp-contenedor {
+        padding: 10px; /* Padding reducido en móviles usando estilos externos GMVP */
+    }
+    
+    .gmvp-main {
+        padding: 20px; /* Padding reducido en móviles usando estilos externos GMVP */
+    }
+    
+    .gmvp-fieldset {
+        padding: 15px; /* Padding reducido en móviles usando estilos externos GMVP */
+    }
+    
+    .gmvp-titulo {
+        font-size: 2rem; /* Tamaño de fuente reducido en móviles usando estilos externos GMVP */
+    }
+}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego del Chavo del 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #f5e6ca;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #vecindad {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f4e9ba5e-73b4-4884-ade8-67d2970300da/diavik8-eb515620-e3d3-49c0-a304-2adacffa745c.jpg/v1/fill/w_1026,h_576,q_75,strp/el_fondo_de_interior_de_la_vecindad_del_chavo_by_ricardobalthazar_diavik8-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTc2IiwicGF0aCI6Ii9mL2Y0ZTliYTVlLTczYjQtNDg4NC1hZGU4LTY3ZDI5NzAzMDBkYS9kaWF2aWs4LWViNTE1NjIwLWUzZDMtNDljMC1hMzA0LTJhZGFjZmZhNzQ1Yy5qcGciLCJ3aWR0aCI6Ijw9MTAyNiJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.QrnUEKu35EBOt2MIQ0xI_Isf_J9TFZURiEVXzSGPigI');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+        
+        #chavo {
+            position: absolute;
+            width: 120px;
+            height: 180px;
+            background-image: url('https://e7.pngegg.com/pngimages/851/898/png-clipart-el-chavo-del-ocho-quico-phineas-flynn-drawing-others-child-toddler-thumbnail.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            transition: transform 0.2s;
+            cursor: pointer;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.5));
+        }
+        
+        .dialogo {
+            position: absolute;
+            background-color: white;
+            border: 3px solid #8b4513;
+            border-radius: 15px;
+            padding: 15px;
+            max-width: 250px;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-size: 18px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .dialogo:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: white transparent;
+        }
+        
+        .dialogo:before {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #8b4513 transparent;
+            z-index: -1;
+        }
+        
+        .instrucciones {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #8b4513;
+            z-index: 3;
+            max-width: 300px;
+        }
+        
+        .instrucciones h2 {
+            color: #8b4513;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .instrucciones p {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .controles {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 3;
+        }
+        
+        .btn-control {
+            background-color: #ffcc00;
+            color: #8b4513;
+            border: 2px solid #8b4513;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+        
+        .btn-control:active {
+            transform: scale(0.9);
+            background-color: #ff9900;
+        }
+        
+        .fila-controles {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(139, 69, 19, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 3;
+        }
+        
+        .menu h2 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .menu ul {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 8px;
+        }
+        
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .menu a:hover {
+            background-color: #ffcc00;
+            color: #8b4513;
+        }
+        
+        .titulo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 204, 0, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 3px solid #8b4513;
+            z-index: 3;
+        }
+        
+        .titulo h1 {
+            color: #8b4513;
+            font-size: 28px;
+            text-shadow: 2px 2px 0 white;
+        }
+        
+        .personajes-secundarios {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .personaje-sec {
+            width: 80px;
+            height: 120px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.5));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .personaje-sec:hover {
+            transform: scale(1.1);
+        }
+        
+        .quico {
+            background-image: url('https://i.imgur.com/5X9QY2q.png');
+        }
+        
+        .chilindrina {
+            background-image: url('https://i.imgur.com/7X8QY2q.png');
+            margin-left: 30px;
+        }
+        
+        .audio-controls {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(139, 69, 19, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 3;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border: 2px solid #ffcc00;
+        }
+        
+        .audio-controls button {
+            background: #ffcc00;
+            color: #8b4513;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .audio-controls button:hover {
+            background: #ff9900;
+            transform: scale(1.05);
+        }
+        
+        .audio-info {
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            #chavo {
+                width: 80px;
+                height: 120px;
+            }
+            
+            .personaje-sec {
+                width: 60px;
+                height: 90px;
+            }
+            
+            .instrucciones, .menu, .titulo {
+                max-width: 200px;
+                font-size: 14px;
+            }
+            
+            .titulo h1 {
+                font-size: 20px;
+            }
+            
+            .btn-control {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <div class="container">
+        <div id="vecindad"></div>
+        
+        <div class="audio-controls">
+            <div>
+                <button onclick="activarVoz()">🎤 ACTIVAR VOCES</button>
+                <button onclick="probarVoz()">🔊 PROBAR VOZ</button>
+                <div class="audio-info">¡Usa Chrome/Edge para mejor compatibilidad!</div>
+            </div>
+        </div>
+        
+        <div class="titulo">
+            <h1>¡Juego del Chavo del 8!</h1>
+        </div>
+        
+        <div class="menu">
+            <h2>Otras Actividades</h2>
+            <ul>
+                <li><a href="chat.html">💬 Chat con Personajes</a></li>
+                <li><a href="editor.html">📝 Bloc de Notas</a></li>
+                <li><a href="votacion.html">📊 Votaciones</a></li>
+            </ul>
+        </div>
+        
+        <div class="personajes-secundarios">
+            <div class="personaje-sec quico" onclick="hablarQuico()"></div>
+            <div class="personaje-sec chilindrina" onclick="hablarChilindrina()"></div>
+        </div>
+        
+        <div id="chavo" onclick="hablarChavo()"></div>
+        
+        <div class="instrucciones">
+            <h2>🎮 Instrucciones</h2>
+            <p>• Usa las flechas del teclado para mover al Chavo</p>
+            <p>• Haz clic en el Chavo para que hable</p>
+            <p>• Usa los botones de control en móvil</p>
+            <p>• Haz clic en otros personajes para que hablen</p>
+        </div>
+        
+        <div class="controles">
+            <div class="fila-controles">
+                <button class="btn-control" onclick="moverChavo('arriba')">↑</button>
+            </div>
+            <div class="fila-controles">
+                <button class="btn-control" onclick="moverChavo('izquierda')">←</button>
+                <button class="btn-control" onclick="moverChavo('abajo')">↓</button>
+                <button class="btn-control" onclick="moverChavo('derecha')">→</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        const chavo = document.getElementById('chavo');
+        let posX = 50;
+        let posY = 20;
+        let mirandoDerecha = true;
+        let vocesActivas = false;
+        let synthesis;
+
+        // Inicializar síntesis de voz
+        function inicializarVoz() {
+            if ('speechSynthesis' in window) {
+                synthesis = window.speechSynthesis;
+                return true;
+            }
+            return false;
+        }
+
+        // Función para hablar
+        function hablar(texto, personaje = 'chavo') {
+            if (!vocesActivas) {
+                mostrarDialogo('Primero activa las voces con el botón ACTIVAR VOCES', chavo);
+                return;
+            }
+
+            if (!synthesis) {
+                mostrarDialogo('Tu navegador no soporta voces. Usa Chrome o Edge.', chavo);
+                return;
+            }
+
+            // Detener cualquier habla anterior
+            synthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(texto);
+            
+            // Configurar voz según el personaje
+            switch(personaje) {
+                case 'chavo':
+                    utterance.rate = 1.1;
+                    utterance.pitch = 1.2;
+                    break;
+                case 'quico':
+                    utterance.rate = 1.0;
+                    utterance.pitch = 1.1;
+                    break;
+                case 'chilindrina':
+                    utterance.rate = 1.2;
+                    utterance.pitch = 1.3;
+                    break;
+            }
+
+            utterance.volume = 1;
+            utterance.lang = 'es-ES';
+
+            // Animación de habla
+            const elemento = personaje === 'chavo' ? chavo : 
+                            personaje === 'quico' ? document.querySelector('.quico') : 
+                            document.querySelector('.chilindrina');
+            
+            elemento.style.transform = elemento.style.transform + ' scale(1.1)';
+            
+            utterance.onend = function() {
+                elemento.style.transform = elemento.style.transform.replace(' scale(1.1)', '');
+            };
+
+            utterance.onerror = function() {
+                elemento.style.transform = elemento.style.transform.replace(' scale(1.1)', '');
+                mostrarDialogo('Error con la voz. Usa Chrome o Edge.', elemento);
+            };
+
+            synthesis.speak(utterance);
+            mostrarDialogo(texto, elemento);
+        }
+
+        // Activar sistema de voces
+        function activarVoz() {
+            if (inicializarVoz()) {
+                vocesActivas = true;
+                hablar('¡Voces activadas! Ahora haz clic en los personajes para escucharlos.', 'chavo');
+            } else {
+                mostrarDialogo('Tu navegador no soporta voces. Por favor usa Google Chrome o Microsoft Edge.', chavo);
+            }
+        }
+
+        // Probar voz
+        function probarVoz() {
+            if (!vocesActivas) {
+                activarVoz();
+                return;
+            }
+            hablar('¡Probando la voz! Si me escuchas, ya puedes hacer clic en los personajes.', 'chavo');
+        }
+
+        // Hablar como personaje específico
+        function hablarChavo() {
+            const frases = [
+                "¡Fue sin querer queriendo!",
+                "¡Es que no me tienen paciencia!",
+                "¡Se me chispoteó!",
+                "¡Eso, eso, eso!",
+                "¡No contaban con mi astucia!",
+                "¡Ta, ta, ta, ta!",
+                "¡Chispas!",
+                "¡Ah, qué susto!",
+                "¡Yo no fui, fue Teté!",
+                "¡Más respeto, que soy su madre!"
+            ];
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            hablar(fraseAleatoria, 'chavo');
+        }
+
+        function hablarQuico() {
+            const frases = [
+                "¡Ya lo sé, no me lo digas!",
+                "¡Bueno, pero no se enoje!",
+                "¡No me simpatizas!",
+                "¡Mi mamá me lo va a prohibir!",
+                "¡Tenían que ser el Chavo y la Chilindrina!"
+            ];
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            hablar(fraseAleatoria, 'quico');
+        }
+
+        function hablarChilindrina() {
+            const frases = [
+                "¡Papá, papá, papá!",
+                "¡No seas malo!",
+                "¡Regáñenlo, no a mí!",
+                "¡Es que el Chavo empezó!",
+                "¡Yo soy la que manda aquí!"
+            ];
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            hablar(fraseAleatoria, 'chilindrina');
+        }
+
+        // Movimiento del Chavo
+        function posicionarChavo() {
+            chavo.style.left = `calc(${posX}% - 60px)`;
+            chavo.style.bottom = `${posY}%`;
+        }
+
+        function moverChavo(direccion) {
+            const paso = 3;
+            
+            switch(direccion) {
+                case 'arriba':
+                    posY = Math.min(posY + paso, 80);
+                    break;
+                case 'abajo':
+                    posY = Math.max(posY - paso, 5);
+                    break;
+                case 'izquierda':
+                    posX = Math.max(posX - paso, 5);
+                    mirandoDerecha = false;
+                    chavo.style.transform = 'scaleX(-1) translateX(50%)';
+                    break;
+                case 'derecha':
+                    posX = Math.min(posX + paso, 95);
+                    mirandoDerecha = true;
+                    chavo.style.transform = 'scaleX(1) translateX(-50%)';
+                    break;
+            }
+            
+            posicionarChavo();
+        }
+
+        // Diálogos
+        function mostrarDialogo(texto, elemento) {
+            const dialogosAnteriores = document.querySelectorAll('.dialogo');
+            dialogosAnteriores.forEach(dialogo => dialogo.remove());
+            
+            const dialogo = document.createElement('div');
+            dialogo.className = 'dialogo';
+            dialogo.textContent = texto;
+            
+            const rect = elemento.getBoundingClientRect();
+            dialogo.style.left = (rect.left + rect.width / 2 - 125) + 'px';
+            dialogo.style.bottom = (window.innerHeight - rect.top + 20) + 'px';
+            
+            document.body.appendChild(dialogo);
+            dialogo.style.display = 'block';
+            
+            setTimeout(() => {
+                dialogo.style.display = 'none';
+            }, 3000);
+        }
+
+        // Controles de teclado
+        document.addEventListener('keydown', (event) => {
+            switch(event.key) {
+                case 'ArrowUp': moverChavo('arriba'); break;
+                case 'ArrowDown': moverChavo('abajo'); break;
+                case 'ArrowLeft': moverChavo('izquierda'); break;
+                case 'ArrowRight': moverChavo('derecha'); break;
+            }
+        });
+
+        // Inicialización
+        window.addEventListener('load', function() {
+            posicionarChavo();
+            inicializarVoz();
+            
+            setTimeout(() => {
+                mostrarDialogo('¡Bienvenido a la vecindad! Activa las voces para escuchar a los personajes.', chavo);
+            }, 1000);
+        });
+
+        window.addEventListener('resize', posicionarChavo);
+    </script>
+</body>
+</html>

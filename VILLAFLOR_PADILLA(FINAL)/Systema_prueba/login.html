@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+  <div class="container">
+    <div class="form-box">
+      <img src="logo.jpeg" alt="Logo" class="logo">
+      <h2>Iniciar Sesión</h2>
+      <form action="#" method="post">
+        <div class="input-box">
+          <input type="text" name="usuario" required>
+          <label>Usuario</label>
+        </div>
+        <div class="input-box">
+          <input type="password" name="password" required>
+          <label>Contraseña</label>
+        </div>
+        <button type="submit" class="btn">Entrar</button>
+        <p class="redirect">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

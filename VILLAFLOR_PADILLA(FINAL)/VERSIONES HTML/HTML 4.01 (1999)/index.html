@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Página HTML 4.01 - 1999</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="Página de ejemplo HTML 4.01">
+<meta name="keywords" content="HTML, 4.01, ejemplo, web">
+<style type="text/css">
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F5F5F5;
+    color: #333;
+}
+
+#container {
+    width: 800px;
+    margin: 0 auto;
+    background-color: #FFF;
+    border: 1px solid #CCC;
+}
+
+#header {
+    background-color: #0066CC;
+    color: white;
+    padding: 15px;
+}
+
+#nav {
+    background-color: #E0E0E0;
+    padding: 10px;
+}
+
+#nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+#nav li {
+    display: inline;
+    margin-right: 15px;
+}
+
+#content {
+    padding: 20px;
+    min-height: 400px;
+}
+
+#footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+.table-style {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.table-style th, .table-style td {
+    border: 1px solid #CCC;
+    padding: 8px;
+}
+
+.table-style th {
+    background-color: #E0E0E0;
+}
+
+.highlight {
+    background-color: #FFFFCC;
+    padding: 5px;
+}
+</style>
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+<div id="container">
+    <div id="header">
+        <h1>HTML 4.01 - Separación de Contenido y Presentación</h1>
+    </div>
+    
+    <div id="nav">
+        <ul>
+            <li><a href="#intro">Introducción</a></li>
+            <li><a href="#css">Hojas de Estilo</a></li>
+            <li><a href="#accesibilidad">Accesibilidad</a></li>
+            <li><a href="#formularios">Formularios Mejorados</a></li>
+        </ul>
+    </div>
+    
+    <div id="content">
+        <a name="intro"></a>
+        <h2>La Revolución de HTML 4.01</h2>
+        <p>HTML 4.01 marcó un punto de inflexión al promover la separación entre el contenido (HTML) y la presentación (CSS).</p>
+        
+        <a name="css"></a>
+        <h2>Hojas de Estilo en Cascada (CSS)</h2>
+        <p>Con HTML 4.01, se desaconseja el uso de elementos de presentación como <span class="highlight">&lt;font&gt;</span>, <span class="highlight">&lt;center&gt;</span> y atributos como <span class="highlight">bgcolor</span>.</p>
+        
+        <p>En su lugar, se recomienda el uso de CSS para controlar la apariencia:</p>
+        
+        <table class="table-style">
+            <tr>
+                <th>Elemento HTML</th>
+                <th>Propiedad CSS equivalente</th>
+            </tr>
+            <tr>
+                <td>&lt;font size="..."&gt;</td>
+                <td>font-size</td>
+            </tr>
+            <tr>
+                <td>&lt;b&gt;</td>
+                <td>font-weight: bold</td>
+            </tr>
+            <tr>
+                <td>bgcolor="..."</td>
+                <td>background-color</td>
+            </tr>
+            <tr>
+                <td>align="..."</td>
+                <td>text-align</td>
+            </tr>
+        </table>
+        
+        <a name="accesibilidad"></a>
+        <h2>Mejoras en Accesibilidad</h2>
+        <p>HTML 4.01 introdujo elementos y atributos para mejorar la accesibilidad:</p>
+        <ul>
+            <li>Atributo <strong>alt</strong> en imágenes</li>
+            <li>Elementos <strong>&lt;abbr&gt;</strong> y <strong>&lt;acronym&gt;</strong></li>
+            <li>Mejor estructuración con <strong>&lt;div&gt;</strong> y <strong>&lt;span&gt;</strong></li>
+        </ul>
+        
+        <a name="formularios"></a>
+        <h2>Formularios Mejorados</h2>
+        <form action="procesar.php" method="post">
+            <fieldset>
+                <legend>Información personal</legend>
+                <p>
+                    <label for="nombre">Nombre:</label><br>
+                    <input type="text" id="nombre" name="nombre" size="30">
+                </p>
+                <p>
+                    <label for="email">Email:</label><br>
+                    <input type="text" id="email" name="email" size="30">
+                </p>
+                <p>
+                    <label for="pais">País:</label><br>
+                    <select id="pais" name="pais">
+                        <option value="es">España</option>
+                        <option value="mx">México</option>
+                        <option value="ar">Argentina</option>
+                        <option value="co">Colombia</option>
+                    </select>
+                </p>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Preferencias</legend>
+                <p>
+                    <input type="checkbox" id="noticias" name="noticias" value="si">
+                    <label for="noticias">Deseo recibir noticias</label>
+                </p>
+                <p>
+                    <input type="radio" id="html" name="tecnologia" value="html">
+                    <label for="html">HTML</label><br>
+                    <input type="radio" id="css" name="tecnologia" value="css">
+                    <label for="css">CSS</label><br>
+                    <input type="radio" id="js" name="tecnologia" value="js">
+                    <label for="js">JavaScript</label>
+                </p>
+            </fieldset>
+            
+            <p>
+                <input type="submit" value="Enviar">
+                <input type="reset" value="Limpiar">
+            </p>
+        </form>
+    </div>
+    
+    <div id="footer">
+        <p>&copy; 1999 - Mi Sitio Web | <a href="mailto:webmaster@ejemplo.com" style="color: white;">Contacto</a></p>
+    </div>
+</div>
+</body>
+</html>

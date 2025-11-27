@@ -1,0 +1,295 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es">
+<head>
+<title>Página XHTML 1.0 - 2000</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="Página de ejemplo XHTML 1.0 Strict" />
+<meta name="keywords" content="XHTML, 1.0, ejemplo, web, estándares" />
+<link rel="stylesheet" type="text/css" href="estilos.css" />
+<style type="text/css">
+/* Estilos para XHTML 1.0 */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #333;
+    background-color: #F9F9F9;
+}
+
+#container {
+    width: 800px;
+    margin: 0 auto;
+    background-color: #FFF;
+    border: 1px solid #DDD;
+}
+
+#header {
+    background-color: #990000;
+    color: white;
+    padding: 20px;
+}
+
+#header h1 {
+    font-size: 1.8em;
+}
+
+#nav {
+    background-color: #333;
+}
+
+#nav ul {
+    list-style-type: none;
+}
+
+#nav li {
+    display: inline;
+}
+
+#nav a {
+    display: inline-block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+}
+
+#nav a:hover {
+    background-color: #990000;
+}
+
+#content {
+    padding: 20px;
+    min-height: 400px;
+}
+
+#sidebar {
+    float: right;
+    width: 200px;
+    background-color: #F0F0F0;
+    padding: 15px;
+    margin: 0 0 15px 15px;
+    border: 1px solid #DDD;
+}
+
+#footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8em;
+    clear: both;
+}
+
+.table-style {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.table-style th, .table-style td {
+    border: 1px solid #CCC;
+    padding: 8px;
+    text-align: left;
+}
+
+.table-style th {
+    background-color: #E0E0E0;
+}
+
+.code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #F5F5F5;
+    padding: 10px;
+    border: 1px solid #DDD;
+    margin: 10px 0;
+}
+
+.warning {
+    background-color: #FFFACD;
+    border: 1px solid #E6DB55;
+    padding: 10px;
+    margin: 10px 0;
+}
+</style>
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+<div id="container">
+    <div id="header">
+        <h1>XHTML 1.0 - Sintaxis Estricta y Bien Formada</h1>
+    </div>
+    
+    <div id="nav">
+        <ul>
+            <li><a href="#introduccion">Introducción</a></li>
+            <li><a href="#reglas">Reglas XHTML</a></li>
+            <li><a href="#ejemplos">Ejemplos</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+        </ul>
+    </div>
+    
+    <div id="content">
+        <div id="sidebar">
+            <h3>Características XHTML</h3>
+            <ul>
+                <li>Sintaxis XML</li>
+                <li>Elementos anidados correctamente</li>
+                <li>Etiquetas en minúsculas</li>
+                <li>Atributos entre comillas</li>
+                <li>Elementos vacíos cerrados</li>
+            </ul>
+            
+            <h3>Doctypes XHTML</h3>
+            <ul>
+                <li>Strict</li>
+                <li>Transitional</li>
+                <li>Frameset</li>
+            </ul>
+        </div>
+        
+        <a id="introduccion"></a>
+        <h2>Introducción a XHTML 1.0</h2>
+        <p>XHTML (eXtensible HyperText Markup Language) es una reformulación de HTML como aplicación XML. Combina la flexibilidad de HTML con el rigor de XML.</p>
+        
+        <div class="warning">
+            <p><strong>Nota:</strong> XHTML requiere un código bien formado según las reglas de XML.</p>
+        </div>
+        
+        <a id="reglas"></a>
+        <h2>Reglas de XHTML 1.0</h2>
+        
+        <h3>1. Documentos bien formados</h3>
+        <p>Todos los elementos deben estar correctamente anidados:</p>
+        <div class="code">
+            &lt;p&gt;Este es &lt;strong&gt;texto importante&lt;/strong&gt; correctamente anidado.&lt;/p&gt;
+        </div>
+        
+        <h3>2. Elementos y atributos en minúsculas</h3>
+        <div class="code">
+            &lt;div id="contenido" class="principal"&gt;...&lt;/div&gt;
+        </div>
+        
+        <h3>3. Valores de atributos entre comillas</h3>
+        <div class="code">
+            &lt;input type="text" name="usuario" id="usuario" /&gt;
+        </div>
+        
+        <h3>4. Elementos vacíos cerrados</h3>
+        <div class="code">
+            &lt;br /&gt;<br />
+            &lt;img src="imagen.jpg" alt="Descripción" /&gt;<br />
+            &lt;hr /&gt;
+        </div>
+        
+        <h3>5. Declaración DOCTYPE obligatoria</h3>
+        <div class="code">
+            &lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"<br />
+            "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+        </div>
+        
+        <a id="ejemplos"></a>
+        <h2>Ejemplos de código XHTML</h2>
+        
+        <h3>Tabla accesible</h3>
+        <table class="table-style">
+            <caption>Lista de productos</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Disponibilidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ordenador portátil</td>
+                    <td>1.200 €</td>
+                    <td>En stock</td>
+                </tr>
+                <tr>
+                    <td>Tablet</td>
+                    <td>350 €</td>
+                    <td>Agotado</td>
+                </tr>
+                <tr>
+                    <td>Smartphone</td>
+                    <td>600 €</td>
+                    <td>En stock</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Formulario XHTML</h3>
+        <form action="procesar.php" method="post">
+            <fieldset>
+                <legend>Información de contacto</legend>
+                
+                <div>
+                    <label for="nombre2">Nombre completo:</label><br />
+                    <input type="text" id="nombre2" name="nombre" size="30" />
+                </div>
+                
+                <div>
+                    <label for="email2">Correo electrónico:</label><br />
+                    <input type="text" id="email2" name="email" size="30" />
+                </div>
+                
+                <div>
+                    <label for="mensaje">Mensaje:</label><br />
+                    <textarea id="mensaje" name="mensaje" rows="5" cols="40"></textarea>
+                </div>
+                
+                <div>
+                    <input type="submit" value="Enviar" />
+                    <input type="reset" value="Limpiar" />
+                </div>
+            </fieldset>
+        </form>
+        
+        <a id="beneficios"></a>
+        <h2>Beneficios de XHTML</h2>
+        <ul>
+            <li>Compatibilidad con herramientas XML</li>
+            <li>Mejor accesibilidad</li>
+            <li>Fácil mantenimiento</li>
+            <li>Preparación para la web semántica</li>
+        </ul>
+    </div>
+    
+    <div id="footer">
+        <p>&copy; 2000 - Mi Sitio Web XHTML | <a href="mailto:webmaster@ejemplo.com" style="color: white;">Contacto</a></p>
+        <p>
+            <a href="http://validator.w3.org/check?uri=referer">
+                <img src="http://www.w3.org/Icons/valid-xhtml10" alt="Valid XHTML 1.0 Strict" height="31" width="88" />
+            </a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

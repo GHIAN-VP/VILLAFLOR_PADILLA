@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moda Masculina - Tienda Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="/index.html" class="btn-volver-inicio" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #6c63ff, #4a44b5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    cursor: pointer;
+">
+    <span style="font-size: 1.2rem;">🏠</span> Volver al Inicio
+</a>
+    <header>
+        <div class="container">
+            <h1>MODA MASCULINA</h1>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="carrito-icono">
+                <span id="contador-carrito">0</span>
+                🛒
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container">
+                <h2>Estilo y Elegancia para el Hombre Moderno</h2>
+                <p>Descubre nuestra colección exclusiva de ropa masculina</p>
+                <a href="#productos" class="btn">Ver Colección</a>
+            </div>
+        </section>
+
+        <section id="productos" class="productos">
+            <div class="container">
+                <h2>Nuestros Productos</h2>
+                <div class="filtros">
+                    <button class="filtro-btn active" data-categoria="todos">Todos</button>
+                    <button class="filtro-btn" data-categoria="camisas">Camisas</button>
+                    <button class="filtro-btn" data-categoria="pantalones">Pantalones</button>
+                    <button class="filtro-btn" data-categoria="zapatos">Zapatos</button>
+                    <button class="filtro-btn" data-categoria="accesorios">Accesorios</button>
+                </div>
+                <div class="grid-productos" id="grid-productos">
+                    <!-- Los productos se cargarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="ofertas" class="ofertas">
+            <div class="container">
+                <h2>Ofertas Especiales</h2>
+                <div class="grid-ofertas">
+                    <!-- Las ofertas se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal del Carrito -->
+    <div id="modal-carrito" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar">&times;</span>
+            <h2>Tu Carrito de Compras</h2>
+            <div id="items-carrito">
+                <!-- Los items del carrito se cargarán aquí -->
+            </div>
+            <div class="total-carrito">
+                <p>Total: $<span id="total-precio">0</span></p>
+                <button id="finalizar-compra" class="btn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Moda Masculina. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

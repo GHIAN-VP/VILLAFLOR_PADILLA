@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Contacto - Estilos Mixtos GMVP</title>
+    
+    <!-- Hoja de estilos externa GMVP -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Hoja de estilos interna GMVP -->
+    <style>
+        /* Estilos internos GMVP para campos de texto */
+        .gmvp-campo-texto {
+            width: 100%; /* Ancho completo usando estilos internos GMVP */
+            padding: 12px 15px; /* Padding usando estilos internos GMVP */
+            margin: 8px 0 15px 0; /* Margen usando estilos internos GMVP */
+            border: 2px solid #e0e0e0; /* Borde usando estilos internos GMVP */
+            border-radius: 8px; /* Borde redondeado usando estilos internos GMVP */
+            font-size: 16px; /* Tamaño de fuente usando estilos internos GMVP */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente usando estilos internos GMVP */
+            background-color: #fafafa; /* Color de fondo usando estilos internos GMVP */
+            transition: all 0.3s ease; /* Transición usando estilos internos GMVP */
+            box-sizing: border-box; /* Box-sizing usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para campo de texto en foco */
+        .gmvp-campo-texto:focus {
+            border-color: #4a90e2; /* Color de borde en foco usando estilos internos GMVP */
+            background-color: #ffffff; /* Color de fondo en foco usando estilos internos GMVP */
+            outline: none; /* Sin contorno usando estilos internos GMVP */
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1); /* Sombra usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para área de texto */
+        .gmvp-textarea {
+            min-height: 120px; /* Altura mínima usando estilos internos GMVP */
+            resize: vertical; /* Redimensionamiento vertical usando estilos internos GMVP */
+            line-height: 1.5; /* Altura de línea usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para etiquetas */
+        .gmvp-label {
+            display: block; /* Display block usando estilos internos GMVP */
+            margin-bottom: 5px; /* Margen inferior usando estilos internos GMVP */
+            font-weight: 600; /* Peso de fuente usando estilos internos GMVP */
+            color: #333; /* Color usando estilos internos GMVP */
+            font-size: 14px; /* Tamaño de fuente usando estilos internos GMVP */
+            text-transform: uppercase; /* Texto en mayúsculas usando estilos internos GMVP */
+            letter-spacing: 0.5px; /* Espaciado de letras usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para grupo de campos */
+        .gmvp-grupo-campos {
+            margin-bottom: 20px; /* Margen inferior usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para mensajes de error */
+        .gmvp-error {
+            border-color: #e74c3c !important; /* Color de borde rojo con !important GMVP */
+            background-color: #fdf0ee !important; /* Fondo rojo claro con !important GMVP */
+            color: #c0392b !important; /* Color de texto con !important GMVP */
+        }
+        
+        /* Estilo GMVP para mensajes de error de texto */
+        .gmvp-mensaje-error {
+            color: #e74c3c; /* Color usando estilos internos GMVP */
+            font-size: 12px; /* Tamaño de fuente usando estilos internos GMVP */
+            margin-top: -10px; /* Margen superior usando estilos internos GMVP */
+            margin-bottom: 10px; /* Margen inferior usando estilos internos GMVP */
+            display: none; /* Oculto por defecto usando estilos internos GMVP */
+            font-weight: 500; /* Peso de fuente usando estilos internos GMVP */
+        }
+        
+        /* Estilo GMVP para campos requeridos */
+        .gmvp-requerido::after {
+            content: " *"; /* Contenido usando estilos internos GMVP */
+            color: #e74c3c; /* Color usando estilos internos GMVP */
+        }
+    </style>
+</head>
+<body>
+    <div class="gmvp-contenedor">
+        <header class="gmvp-header">
+            <h1 class="gmvp-titulo">Formulario de Contacto GMVP</h1>
+            <p class="gmvp-descripcion">Este formulario combina los tres tipos de estilos CSS</p>
+        </header>
+        
+        <main class="gmvp-main">
+            <form id="gmvp-formulario-contacto" class="gmvp-formulario">
+                <!-- Información Personal -->
+                <fieldset class="gmvp-fieldset">
+                    <legend class="gmvp-leyenda">Información Personal</legend>
+                    
+                    <div class="gmvp-grupo-campos gmvp-grupo-doble">
+                        <div class="gmvp-campo-simple">
+                            <label for="gmvp-nombre" class="gmvp-label gmvp-requerido">Nombre</label>
+                            <input type="text" id="gmvp-nombre" class="gmvp-campo-texto" placeholder="Ingresa tu nombre completo">
+                            <div class="gmvp-mensaje-error" id="gmvp-error-nombre">El nombre es obligatorio</div>
+                        </div>
+                        
+                        <div class="gmvp-campo-simple">
+                            <label for="gmvp-email" class="gmvp-label gmvp-requerido">Email</label>
+                            <input type="email" id="gmvp-email" class="gmvp-campo-texto" placeholder="ejemplo@correo.com">
+                            <div class="gmvp-mensaje-error" id="gmvp-error-email">Ingresa un email válido</div>
+                        </div>
+                    </div>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label for="gmvp-telefono" class="gmvp-label">Teléfono</label>
+                        <input type="tel" id="gmvp-telefono" class="gmvp-campo-texto" placeholder="+1 (555) 123-4567">
+                    </div>
+                </fieldset>
+                
+                <!-- Información del Mensaje -->
+                <fieldset class="gmvp-fieldset">
+                    <legend class="gmvp-leyenda">Tu Mensaje</legend>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label for="gmvp-asunto" class="gmvp-label gmvp-requerido">Asunto</label>
+                        <input type="text" id="gmvp-asunto" class="gmvp-campo-texto" placeholder="¿Sobre qué quieres contactarnos?">
+                        <div class="gmvp-mensaje-error" id="gmvp-error-asunto">El asunto es obligatorio</div>
+                    </div>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label for="gmvp-mensaje" class="gmvp-label gmvp-requerido">Mensaje</label>
+                        <textarea id="gmvp-mensaje" class="gmvp-campo-texto gmvp-textarea" placeholder="Escribe tu mensaje aquí..."></textarea>
+                        <div class="gmvp-mensaje-error" id="gmvp-error-mensaje">El mensaje es obligatorio</div>
+                    </div>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label for="gmvp-categoria" class="gmvp-label">Categoría</label>
+                        <select id="gmvp-categoria" class="gmvp-campo-texto">
+                            <option value="">Selecciona una categoría</option>
+                            <option value="consulta">Consulta General</option>
+                            <option value="soporte">Soporte Técnico</option>
+                            <option value="ventas">Información de Ventas</option>
+                            <option value="colaboracion">Propuesta de Colaboración</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </fieldset>
+                
+                <!-- Preferencias -->
+                <fieldset class="gmvp-fieldset">
+                    <legend class="gmvp-leyenda">Preferencias de Contacto</legend>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label class="gmvp-label">Método de contacto preferido:</label>
+                        <div class="gmvp-grupo-radio">
+                            <label class="gmvp-radio-label">
+                                <input type="radio" name="gmvp-metodo-contacto" value="email" checked class="gmvp-radio">
+                                <span class="gmvp-radio-texto">Email</span>
+                            </label>
+                            <label class="gmvp-radio-label">
+                                <input type="radio" name="gmvp-metodo-contacto" value="telefono" class="gmvp-radio">
+                                <span class="gmvp-radio-texto">Teléfono</span>
+                            </label>
+                            <label class="gmvp-radio-label">
+                                <input type="radio" name="gmvp-metodo-contacto" value="ambos" class="gmvp-radio">
+                                <span class="gmvp-radio-texto">Ambos</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label class="gmvp-checkbox-label">
+                            <input type="checkbox" id="gmvp-boletin" class="gmvp-checkbox">
+                            <span class="gmvp-checkbox-texto">Suscribirme al boletín informativo GMVP</span>
+                        </label>
+                    </div>
+                    
+                    <div class="gmvp-grupo-campos">
+                        <label class="gmvp-checkbox-label">
+                            <input type="checkbox" id="gmvp-terminos" class="gmvp-checkbox">
+                            <span class="gmvp-checkbox-texto">Acepto los términos y condiciones GMVP</span>
+                        </label>
+                        <div class="gmvp-mensaje-error" id="gmvp-error-terminos">Debes aceptar los términos y condiciones</div>
+                    </div>
+                </fieldset>
+                
+                <!-- Botones con estilos en línea -->
+                <div class="gmvp-grupo-botones">
+                    <button type="submit" 
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                   color: white; 
+                                   padding: 14px 30px; 
+                                   border: none; 
+                                   border-radius: 8px; 
+                                   cursor: pointer; 
+                                   font-size: 16px; 
+                                   font-weight: 600; 
+                                   letter-spacing: 0.5px; 
+                                   text-transform: uppercase; 
+                                   transition: all 0.3s ease; 
+                                   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); 
+                                   margin-right: 15px;"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(102, 126, 234, 0.4)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.3)';">
+                        Enviar Mensaje GMVP
+                    </button>
+                    
+                    <button type="reset" 
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+                                   color: white; 
+                                   padding: 14px 30px; 
+                                   border: none; 
+                                   border-radius: 8px; 
+                                   cursor: pointer; 
+                                   font-size: 16px; 
+                                   font-weight: 600; 
+                                   letter-spacing: 0.5px; 
+                                   text-transform: uppercase; 
+                                   transition: all 0.3s ease; 
+                                   box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(240, 147, 251, 0.4)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(240, 147, 251, 0.3)';">
+                        Limpiar Formulario
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Panel de información -->
+            <div class="gmvp-info-panel">
+                <h3 class="gmvp-info-titulo">Distribución de Estilos GMVP</h3>
+                <div class="gmvp-estilos-lista">
+                    <div class="gmvp-estilo-item">
+                        <span class="gmvp-estilo-color gmvp-externo"></span>
+                        <strong>Estilos Externos:</strong> Layout general del formulario
+                    </div>
+                    <div class="gmvp-estilo-item">
+                        <span class="gmvp-estilo-color gmvp-interno"></span>
+                        <strong>Estilos Internos:</strong> Campos de texto y etiquetas
+                    </div>
+                    <div class="gmvp-estilo-item">
+                        <span class="gmvp-estilo-color gmvp-en-linea"></span>
+                        <strong>Estilos en Línea:</strong> Botones del formulario
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // JavaScript para validación del formulario GMVP
+        document.getElementById('gmvp-formulario-contacto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const campos = {
+                nombre: document.getElementById('gmvp-nombre'),
+                email: document.getElementById('gmvp-email'),
+                asunto: document.getElementById('gmvp-asunto'),
+                mensaje: document.getElementById('gmvp-mensaje'),
+                terminos: document.getElementById('gmvp-terminos')
+            };
+            
+            const errores = {
+                nombre: document.getElementById('gmvp-error-nombre'),
+                email: document.getElementById('gmvp-error-email'),
+                asunto: document.getElementById('gmvp-error-asunto'),
+                mensaje: document.getElementById('gmvp-error-mensaje'),
+                terminos: document.getElementById('gmvp-error-terminos')
+            };
+            
+            // Limpiar errores previos GMVP
+            Object.values(campos).forEach(campo => {
+                campo.classList.remove('gmvp-error');
+            });
+            
+            Object.values(errores).forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            let tieneErrores = false;
+            
+            // Validar nombre GMVP
+            if (campos.nombre.value.trim() === '') {
+                campos.nombre.classList.add('gmvp-error');
+                errores.nombre.style.display = 'block';
+                tieneErrores = true;
+            }
+            
+            // Validar email GMVP
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(campos.email.value.trim())) {
+                campos.email.classList.add('gmvp-error');
+                errores.email.style.display = 'block';
+                tieneErrores = true;
+            }
+            
+            // Validar asunto GMVP
+            if (campos.asunto.value.trim() === '') {
+                campos.asunto.classList.add('gmvp-error');
+                errores.asunto.style.display = 'block';
+                tieneErrores = true;
+            }
+            
+            // Validar mensaje GMVP
+            if (campos.mensaje.value.trim() === '') {
+                campos.mensaje.classList.add('gmvp-error');
+                errores.mensaje.style.display = 'block';
+                tieneErrores = true;
+            }
+            
+            // Validar términos GMVP
+            if (!campos.terminos.checked) {
+                campos.terminos.parentElement.classList.add('gmvp-error');
+                errores.terminos.style.display = 'block';
+                tieneErrores = true;
+            }
+            
+            if (!tieneErrores) {
+                // Simular envío exitoso GMVP
+                alert('¡Formulario enviado correctamente GMVP!');
+                this.reset();
+                
+                // Mostrar mensaje de éxito
+                const successMessage = document.createElement('div');
+                successMessage.textContent = '¡Mensaje enviado con éxito! Te contactaremos pronto.';
+                successMessage.style.cssText = 'background-color: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #c3e6cb;';
+                this.appendChild(successMessage);
+                
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 5000);
+            } else {
+                alert('Por favor, corrige los errores en el formulario GMVP');
+            }
+        });
+        
+        // Efectos de interacción GMVP para campos
+        document.querySelectorAll('.gmvp-campo-texto').forEach(campo => {
+            campo.addEventListener('focus', function() {
+                this.parentElement.classList.add('gmvp-campo-activo');
+            });
+            
+            campo.addEventListener('blur', function() {
+                this.parentElement.classList.remove('gmvp-campo-activo');
+            });
+        });
+    </script>
+</body>
+</html>

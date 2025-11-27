@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios Digitales para Empresas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Estilos específicos para cada formulario */
+        #lead-form {
+            border-top: 5px solid #e74c3c;
+        }
+        
+        #lead-form h2 {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+        
+        #lead-form button {
+            background: #e74c3c;
+        }
+        
+        #lead-form button:hover {
+            background: #c0392b;
+        }
+        
+        #registration-form {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        #registration-form h2 {
+            color: #2ecc71;
+            border-bottom-color: #2ecc71;
+        }
+        
+        #registration-form button {
+            background: #2ecc71;
+        }
+        
+        #registration-form button:hover {
+            background: #27ae60;
+        }
+        
+        #service-form {
+            border-top: 5px solid #f39c12;
+        }
+        
+        #service-form h2 {
+            color: #f39c12;
+            border-bottom-color: #f39c12;
+        }
+        
+        #service-form button {
+            background: #f39c12;
+        }
+        
+        #service-form button:hover {
+            background: #d35400;
+        }
+        
+        #finance-form {
+            border-top: 5px solid #9b59b6;
+        }
+        
+        #finance-form h2 {
+            color: #9b59b6;
+            border-bottom-color: #9b59b6;
+        }
+        
+        #finance-form button {
+            background: #9b59b6;
+        }
+        
+        #finance-form button:hover {
+            background: #8e44ad;
+        }
+        
+        #hr-form {
+            border-top: 5px solid #34495e;
+        }
+        
+        #hr-form h2 {
+            color: #34495e;
+            border-bottom-color: #34495e;
+        }
+        
+        #hr-form button {
+            background: #34495e;
+        }
+        
+        #hr-form button:hover {
+            background: #2c3e50;
+        }
+        
+        #quality-form {
+            border-top: 5px solid #16a085;
+        }
+        
+        #quality-form h2 {
+            color: #16a085;
+            border-bottom-color: #16a085;
+        }
+        
+        #quality-form button {
+            background: #16a085;
+        }
+        
+        #quality-form button:hover {
+            background: #1abc9c;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-file-alt"></i> Tipos de Formularios Digitales para Empresas</h1>
+        
+        <!-- Formulario de Leads -->
+        <section id="lead-form" class="form-section">
+            <h2><i class="fas fa-user-plus"></i> Formulario de Captación de Leads</h2>
+            <p>Los posibles clientes dejarán su información para ser atendidos por ventas y pasarán a formar parte de tu base de datos como leads.</p>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre" class="required">Nombre completo</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono" class="required">Teléfono</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="interes">Producto o servicio de interés</label>
+                    <select id="interes">
+                        <option value="">Seleccione una opción</option>
+                        <option value="producto-a">Producto A</option>
+                        <option value="producto-b">Producto B</option>
+                        <option value="servicio-c">Servicio C</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comentarios">Comentarios adicionales</label>
+                    <textarea id="comentarios" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Enviar información <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Formulario de Registro -->
+        <section id="registration-form" class="form-section">
+            <h2><i class="fas fa-user-check"></i> Formulario de Registro</h2>
+            <p>Útil si buscas que alguien se suscriba a tu producto o servicio, o que dé de alta una prueba gratuita.</p>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-nombre" class="required">Nombre</label>
+                        <input type="text" id="reg-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-apellido" class="required">Apellido</label>
+                        <input type="text" id="reg-apellido" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email" class="required">Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password" class="required">Contraseña</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-plan">Plan de suscripción</label>
+                        <select id="reg-plan">
+                            <option value="free">Prueba gratuita (14 días)</option>
+                            <option value="basic">Básico ($9.99/mes)</option>
+                            <option value="premium">Premium ($19.99/mes)</option>
+                            <option value="enterprise">Empresarial ($49.99/mes)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-terminos">
+                            <input type="checkbox" id="reg-terminos" required>
+                            Acepto los términos y condiciones
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Crear cuenta <i class="fas fa-user-plus"></i></button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Formulario de Servicio -->
+        <section id="service-form" class="form-section">
+            <h2><i class="fas fa-tools"></i> Formulario de Solicitud de Servicio</h2>
+            <p>Se utiliza para formularios de encuesta, solicitudes de garantía, peticiones de servicio e informes de incidentes, entre otros objetivos.</p>
+            <form>
+                <div class="form-group">
+                    <label for="tipo-solicitud" class="required">Tipo de solicitud</label>
+                    <select id="tipo-solicitud" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="garantia">Solicitud de garantía</option>
+                        <option value="servicio">Petición de servicio técnico</option>
+                        <option value="incidente">Reporte de incidente</option>
+                        <option value="encuesta">Encuesta de satisfacción</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="servicio-nombre" class="required">Nombre</label>
+                        <input type="text" id="servicio-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio-producto" class="required">Producto</label>
+                        <input type="text" id="servicio-producto" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="servicio-serial" class="required">Número de serie</label>
+                        <input type="text" id="servicio-serial" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio-fecha" class="required">Fecha de compra</label>
+                        <input type="date" id="servicio-fecha" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="servicio-descripcion" class="required">Descripción del problema o solicitud</label>
+                    <textarea id="servicio-descripcion" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="servicio-archivo">Subir imagen o documento (opcional)</label>
+                    <input type="file" id="servicio-archivo">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Enviar solicitud <i class="fas fa-toolbox"></i></button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Formulario Financiero -->
+        <section id="finance-form" class="form-section">
+            <h2><i class="fas fa-file-invoice-dollar"></i> Formulario Financiero</h2>
+            <p>Funciona para órdenes de compra, solicitud de facturas, informes de gastos, solicitudes de gastos, reembolsos y demás.</p>
+            <form>
+                <div class="form-group">
+                    <label for="tipo-financiero" class="required">Tipo de solicitud financiera</label>
+                    <select id="tipo-financiero" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="orden-compra">Orden de compra</option>
+                        <option value="solicitud-factura">Solicitud de factura</option>
+                        <option value="informe-gastos">Informe de gastos</option>
+                        <option value="reembolso">Solicitud de reembolso</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="financiero-nombre" class="required">Nombre del solicitante</label>
+                        <input type="text" id="financiero-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="financiero-departamento" class="required">Departamento</label>
+                        <input type="text" id="financiero-departamento" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="financiero-fecha" class="required">Fecha</label>
+                        <input type="date" id="financiero-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="financiero-monto" class="required">Monto</label>
+                        <input type="number" id="financiero-monto" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="financiero-descripcion" class="required">Descripción</label>
+                    <textarea id="financiero-descripcion" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="financiero-archivo">Subir comprobante (opcional)</label>
+                    <input type="file" id="financiero-archivo">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Enviar solicitud financiera <i class="fas fa-money-check"></i></button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Formulario de RRHH -->
+        <section id="hr-form" class="form-section">
+            <h2><i class="fas fa-users"></i> Formulario de Recursos Humanos</h2>
+            <p>Sirven para cambios de puestos, solicitudes de vacaciones, hojas de horarios y revisiones de empleados.</p>
+            <form>
+                <div class="form-group">
+                    <label for="tipo-rrhh" class="required">Tipo de solicitud</label>
+                    <select id="tipo-rrhh" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="vacaciones">Solicitud de vacaciones</option>
+                        <option value="cambio-puesto">Solicitud de cambio de puesto</option>
+                        <option value="registro-horario">Registro de horario</option>
+                        <option value="evaluacion">Solicitud de evaluación</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rrhh-nombre" class="required">Nombre del empleado</label>
+                        <input type="text" id="rrhh-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rrhh-id" class="required">ID de empleado</label>
+                        <input type="text" id="rrhh-id" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rrhh-fecha-inicio" class="required">Fecha de inicio</label>
+                        <input type="date" id="rrhh-fecha-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rrhh-fecha-fin" class="required">Fecha de fin</label>
+                        <input type="date" id="rrhh-fecha-fin" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="rrhh-descripcion" class="required">Descripción o motivo</label>
+                    <textarea id="rrhh-descripcion" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Enviar solicitud a RRHH <i class="fas fa-user-tie"></i></button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Formulario de Calidad -->
+        <section id="quality-form" class="form-section">
+            <h2><i class="fas fa-clipboard-check"></i> Formulario de Control de Calidad</h2>
+            <p>Se utilizan para el seguimiento de defectos, órdenes de cambio, solicitudes de mejora de productos, certificación de capacitación de empleados, inspecciones de seguridad, solicitudes de cambio de documentos o variaciones de garantías de calidad.</p>
+            <form>
+                <div class="form-group">
+                    <label for="tipo-calidad" class="required">Tipo de registro</label>
+                    <select id="tipo-calidad" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="defecto">Reporte de defecto</option>
+                        <option value="cambio">Orden de cambio</option>
+                        <option value="mejora">Solicitud de mejora</option>
+                        <option value="capacitacion">Certificación de capacitación</option>
+                        <option value="inspeccion">Inspección de seguridad</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="calidad-producto" class="required">Producto o proceso</label>
+                        <input type="text" id="calidad-producto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calidad-lote">Número de lote (si aplica)</label>
+                        <input type="text" id="calidad-lote">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="calidad-fecha" class="required">Fecha</label>
+                        <input type="date" id="calidad-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calidad-responsable" class="required">Responsable</label>
+                        <input type="text" id="calidad-responsable" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="calidad-descripcion" class="required">Descripción</label>
+                    <textarea id="calidad-descripcion" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="calidad-accion" class="required">Acción tomada o requerida</label>
+                    <textarea id="calidad-accion" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Registrar en control de calidad <i class="fas fa-check-circle"></i></button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Validación básica de formularios
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validar campos requeridos
+                    const requiredFields = form.querySelectorAll('[required]');
+                    let isValid = true;
+                    
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            isValid = false;
+                            field.style.borderColor = '#e74c3c';
+                        } else {
+                            field.style.borderColor = '#ddd';
+                        }
+                    });
+                    
+                    if (isValid) {
+                        alert('Formulario enviado con éxito. ¡Gracias!');
+                        form.reset();
+                    } else {
+                        alert('Por favor, complete todos los campos requeridos.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

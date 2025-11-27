@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Periódica - Química Divertida</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .periodic-table-section {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            border: 3px solid var(--color4);
+            color: var(--color4);
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--color4);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .periodic-table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 3px solid var(--color3);
+        }
+
+        .periodic-table {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 4px;
+            min-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .element-cell {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            padding: 4px;
+            position: relative;
+        }
+
+        .element-cell:hover {
+            transform: scale(1.2);
+            z-index: 10;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .element-number {
+            font-size: 0.8rem;
+            font-weight: bold;
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            color: #666;
+        }
+
+        .element-symbol {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+
+        .element-name {
+            font-size: 0.7rem;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .element-mass {
+            font-size: 0.7rem;
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            color: #666;
+        }
+
+        /* Colores por categorías */
+        .alkali-metal { background: #FF6B6B; color: white; }
+        .alkaline-earth { background: #FFD166; color: black; }
+        .transition-metal { background: #4ECDC4; color: white; }
+        .basic-metal { background: #118AB2; color: white; }
+        .semimetal { background: #073B4C; color: white; }
+        .nonmetal { background: #7209B7; color: white; }
+        .halogen { background: #F72585; color: white; }
+        .noble-gas { background: #4361EE; color: white; }
+        .lanthanide { background: #06D6A0; color: black; }
+        .actinide { background: #FF9E00; color: black; }
+
+        .element-detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .element-detail-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 25px;
+            max-width: 600px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .element-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .element-detail-symbol {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .element-detail-info h2 {
+            color: var(--color5);
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        .element-detail-info p {
+            color: #666;
+            font-size: 1.3rem;
+        }
+
+        .element-properties {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .property-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .property-label {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--color4);
+        }
+
+        .element-fun-fact {
+            background: #fff9c4;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--color3);
+        }
+
+        .element-uses {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .uses-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .use-tag {
+            background: var(--color4);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: var(--color1);
+            background: none;
+            border: none;
+        }
+
+        .search-box {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 3px solid var(--color4);
+            border-radius: 25px;
+            font-size: 1.3rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--color1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--color4);
+        }
+
+        .empty-cell {
+            background: transparent;
+            border: none;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .periodic-table {
+                grid-template-columns: repeat(9, 1fr);
+                min-width: auto;
+            }
+            
+            .element-detail-content {
+                margin: 10% 5%;
+                padding: 2rem;
+            }
+            
+            .element-properties {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bubbles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">⚗️</div>
+            <h1>Tabla Periódica Completa</h1>
+            <div class="logo-icon">🔬</div>
+        </div>
+        <p class="subtitle">¡Descubre todos los elementos químicos!</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="elements.html" class="nav-link active"><i class="fas fa-atom"></i> Elementos</a></li>
+            <li><a href="experiments.html" class="nav-link"><i class="fas fa-flask"></i> Experimentos</a></li>
+            <li><a href="juegos.html" class="nav-link"><i class="fas fa-gamepad"></i> Juegos</a></li>
+            <li><a href="aprende.html" class="nav-link"><i class="fas fa-book"></i> Aprende Más</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Introducción -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h2>¡Explora la Tabla Periódica! <i class="fas fa-search"></i></h2>
+                <p class="welcome-text">La tabla periódica organiza todos los elementos químicos conocidos. Cada elemento es único y especial. ¡Haz clic en cualquier elemento para conocerlo mejor!</p>
+            </div>
+        </section>
+
+        <!-- Búsqueda -->
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar elemento...">
+            <div class="search-icon">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <!-- Leyenda -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color alkali-metal"></div>
+                <span>Metales Alcalinos</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color alkaline-earth"></div>
+                <span>Metales Alcalinotérreos</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color transition-metal"></div>
+                <span>Metales de Transición</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color basic-metal"></div>
+                <span>Metales Básicos</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color semimetal"></div>
+                <span>Metaloides</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color nonmetal"></div>
+                <span>No Metales</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color halogen"></div>
+                <span>Halógenos</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color noble-gas"></div>
+                <span>Gases Nobles</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color lanthanide"></div>
+                <span>Lantánidos</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color actinide"></div>
+                <span>Actínidos</span>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterElements('all')">Todos</button>
+            <button class="filter-btn" onclick="filterElements('metal')">Metales</button>
+            <button class="filter-btn" onclick="filterElements('nonmetal')">No Metales</button>
+            <button class="filter-btn" onclick="filterElements('gas')">Gases</button>
+            <button class="filter-btn" onclick="filterElements('solid')">Sólidos</button>
+            <button class="filter-btn" onclick="filterElements('liquid')">Líquidos</button>
+        </div>
+
+        <!-- Tabla Periódica -->
+        <section class="periodic-table-section">
+            <h2 style="text-align: center; color: var(--color5); margin-bottom: 2rem; font-size: 2.2rem;">
+                Tabla Periódica de los Elementos
+            </h2>
+            
+            <div class="periodic-table-container">
+                <div class="periodic-table" id="periodicTable">
+                    <!-- La tabla periódica se genera con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Información del Elemento -->
+        <div class="element-detail-modal" id="elementDetailModal">
+            <div class="element-detail-content">
+                <button class="close-detail" onclick="closeElementDetail()">&times;</button>
+                <div class="element-detail-header">
+                    <div class="element-detail-symbol" id="detailSymbol"></div>
+                    <div class="element-detail-info">
+                        <h2 id="detailName"></h2>
+                        <p id="detailLatinName"></p>
+                    </div>
+                </div>
+                
+                <div class="element-properties">
+                    <div class="property-item">
+                        <div class="property-label">Número Atómico</div>
+                        <div class="property-value" id="detailNumber"></div>
+                    </div>
+                    <div class="property-item">
+                        <div class="property-label">Masa Atómica</div>
+                        <div class="property-value" id="detailMass"></div>
+                    </div>
+                    <div class="property-item">
+                        <div class="property-label">Estado</div>
+                        <div class="property-value" id="detailState"></div>
+                    </div>
+                    <div class="property-item">
+                        <div class="property-label">Categoría</div>
+                        <div class="property-value" id="detailCategory"></div>
+                    </div>
+                </div>
+
+                <div class="element-fun-fact">
+                    <h3 style="color: var(--color5); margin-bottom: 1rem; font-size: 1.4rem;">
+                        <i class="fas fa-lightbulb"></i> Dato Curioso
+                    </h3>
+                    <p id="detailFunFact" style="font-size: 1.3rem; line-height: 1.6;"></p>
+                </div>
+
+                <div class="element-uses">
+                    <h3 style="color: var(--color4); margin-bottom: 1rem; font-size: 1.4rem;">
+                        <i class="fas fa-search"></i> ¿Dónde se usa?
+                    </h3>
+                    <div class="uses-grid" id="detailUses"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juegos de Elementos -->
+        <section class="quick-activities">
+            <h2>Juegos con la Tabla Periódica <i class="fas fa-gamepad"></i></h2>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startElementMemory()">
+                    <div class="activity-icon">🎮</div>
+                    <h3>Memoria de Elementos</h3>
+                    <p>Encuentra las parejas de símbolos y nombres</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startElementQuiz()">
+                    <div class="activity-icon">❓</div>
+                    <h3>Adivina el Elemento</h3>
+                    <p>Descubre el elemento por sus pistas</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startElementSort()">
+                    <div class="activity-icon">📦</div>
+                    <h3>Clasifica Elementos</h3>
+                    <p>Separa metales, no metales y gases nobles</p>
+                    <button class="play-btn">¡Jugar!</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>¡Conoce todos los elementos! <i class="fas fa-atom"></i></p>
+            <div class="social-icons">
+                <span class="social-icon">⚛️</span>
+                <span class="social-icon">🔬</span>
+                <span class="social-icon">🧪</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="elements-script.js"></script>
+</body>
+</html>

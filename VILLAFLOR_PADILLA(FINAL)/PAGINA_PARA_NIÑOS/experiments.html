@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experimentos - Química Divertida</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .experiment-lab {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--color4);
+        }
+
+        .lab-equipment {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .equipment-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .equipment-item:hover {
+            background: #f0f8ff;
+            transform: scale(1.1);
+        }
+
+        .element-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .reaction-area {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            height: 250px;
+            border-radius: 20px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--color2);
+        }
+
+        .reaction-element {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.6rem;
+            transition: all 1s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .experiment-steps {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            border-left: 6px solid var(--color1);
+        }
+
+        .step {
+            margin: 1.2rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 1.3rem;
+        }
+
+        .step-number {
+            background: var(--color1);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+
+        .temperature-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .temp-btn {
+            background: linear-gradient(135deg, var(--color2), var(--color4));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .temp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .state-display {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .water-molecule {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .state-info {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color4);
+        }
+
+        .experiment-explanation {
+            background: #e8f5e9;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            border: 3px solid var(--color9);
+        }
+
+        .safety-note {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-size: 1.3rem;
+        }
+
+        .experiment-result {
+            text-align: center;
+            padding: 2rem;
+            background: #e3f2fd;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            border: 3px solid var(--color2);
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bubbles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🧪</div>
+            <h1>Experimentos Seguros</h1>
+            <div class="logo-icon">🔍</div>
+        </div>
+        <p class="subtitle">¡Experimentos virtuales sin peligro!</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="elements.html" class="nav-link"><i class="fas fa-atom"></i> Elementos</a></li>
+            <li><a href="experiments.html" class="nav-link active"><i class="fas fa-flask"></i> Experimentos</a></li>
+            <li><a href="juegos.html" class="nav-link"><i class="fas fa-gamepad"></i> Juegos</a></li>
+            <li><a href="aprende.html" class="nav-link"><i class="fas fa-book"></i> Aprende Más</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Introducción -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h2>¡Conviértete en Científico! <i class="fas fa-microscope"></i></h2>
+                <p class="welcome-text">Realiza experimentos virtuales increíbles y descubre las maravillas de la química sin ningún riesgo. ¡Sigue las instrucciones y diviértete!</p>
+                <div class="safety-note">
+                    <strong>⚠️ ¡Importante! </strong> Estos experimentos son virtuales. Siempre pide supervisión de un adulto para experimentos reales.
+                </div>
+            </div>
+        </section>
+
+        <!-- Experimento 1: Mezcla de Elementos -->
+        <section class="experiment-lab">
+            <h2>Laboratorio Virtual: Mezcla de Elementos <i class="fas fa-vial"></i></h2>
+            <p style="font-size: 1.4rem; text-align: center; margin-bottom: 2rem;">Selecciona dos elementos y observa qué sucede cuando se combinan:</p>
+            
+            <div class="lab-equipment">
+                <div class="equipment-item" onclick="selectElement('H')">
+                    <div class="element-circle" style="background: var(--color1)">H</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Hidrógeno</span>
+                </div>
+                <div class="equipment-item" onclick="selectElement('O')">
+                    <div class="element-circle" style="background: var(--color2)">O</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Oxígeno</span>
+                </div>
+                <div class="equipment-item" onclick="selectElement('C')">
+                    <div class="element-circle" style="background: var(--color3)">C</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Carbono</span>
+                </div>
+                <div class="equipment-item" onclick="selectElement('Na')">
+                    <div class="element-circle" style="background: var(--color4)">Na</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Sodio</span>
+                </div>
+                <div class="equipment-item" onclick="selectElement('Cl')">
+                    <div class="element-circle" style="background: var(--color8)">Cl</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Cloro</span>
+                </div>
+            </div>
+
+            <div class="reaction-area" id="reactionArea">
+                <p id="reactionMessage" style="font-size: 1.4rem; text-align: center;">¡Haz clic en dos elementos para mezclarlos!</p>
+            </div>
+
+            <div class="experiment-result" id="experimentResult" style="display: none;">
+                <div class="result-icon" id="resultIcon">✨</div>
+                <h3 id="resultTitle" style="color: var(--color4);">¡Reacción Química!</h3>
+                <p id="resultDescription" style="font-size: 1.4rem;">Observa lo que sucede cuando los elementos se combinan</p>
+            </div>
+
+            <div class="experiment-steps">
+                <h3 style="color: var(--color4); margin-bottom: 1.5rem; font-size: 1.8rem;">Instrucciones del Experimento:</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    Selecciona dos elementos diferentes haciendo clic en ellos
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    Observa la reacción química que ocurre en el área de mezcla
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    Aprende sobre el compuesto químico que se forma
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    ¡Haz clic en "Limpiar" para probar nuevas combinaciones!
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn-clear" onclick="clearReaction()" style="font-size: 1.3rem; padding: 15px 30px;">
+                    <i class="fas fa-broom"></i> Limpiar Laboratorio
+                </button>
+            </div>
+        </section>
+
+        <!-- Experimento 2: Cambios de Estado -->
+        <section class="experiment-lab">
+            <h2>Cambios de Estado del Agua <i class="fas fa-temperature-high"></i></h2>
+            <p style="font-size: 1.4rem; text-align: center; margin-bottom: 2rem;">Observa cómo el agua cambia entre sólido, líquido y gas al variar la temperatura:</p>
+            
+            <div class="temperature-controls">
+                <button class="temp-btn" onclick="changeTemperature('cold')">
+                    <i class="fas fa-snowflake"></i> Muy Frío (-50°C)
+                </button>
+                <button class="temp-btn" onclick="changeTemperature('normal')">
+                    <i class="fas fa-thermometer-half"></i> Normal (0°C)
+                </button>
+                <button class="temp-btn" onclick="changeTemperature('hot')">
+                    <i class="fas fa-fire"></i> Muy Caliente (100°C)
+                </button>
+            </div>
+
+            <div class="state-display">
+                <div class="water-molecule" id="waterMolecule">💧 H₂O 💧</div>
+                <div class="state-info" id="stateInfo">Estado: Líquido - El agua fluye libremente</div>
+            </div>
+
+            <div class="experiment-explanation">
+                <h3 style="color: var(--color9); margin-bottom: 1.5rem; font-size: 1.8rem;">¿Qué está pasando? <i class="fas fa-question-circle"></i></h3>
+                <p id="explanationText" style="font-size: 1.4rem; line-height: 1.6;">
+                    El agua existe en tres estados principales: sólido (hielo), líquido (agua) y gaseoso (vapor). 
+                    La temperatura determina en qué estado se encuentra. ¡Es mágico ver cómo cambia!
+                </p>
+            </div>
+        </section>
+
+        <!-- Experimento 3: Reacción Ácido-Base -->
+        <section class="experiment-lab">
+            <h2>Reacción Ácido-Base <i class="fas fa-vial"></i></h2>
+            <p style="font-size: 1.4rem; text-align: center; margin-bottom: 2rem;">Mezcla ácidos y bases para ver una reacción efervescente:</p>
+            
+            <div class="lab-equipment">
+                <div class="equipment-item" onclick="addAcid()">
+                    <div class="element-circle" style="background: #FF4444">🧪</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Ácido</span>
+                </div>
+                <div class="equipment-item" onclick="addBase()">
+                    <div class="element-circle" style="background: #4444FF">🧪</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Base</span>
+                </div>
+                <div class="equipment-item" onclick="addIndicator()">
+                    <div class="element-circle" style="background: #FF44FF">🌈</div>
+                    <span style="font-size: 1.3rem; font-weight: bold;">Indicador</span>
+                </div>
+            </div>
+
+            <div class="reaction-area" id="acidBaseArea" style="height: 200px;">
+                <p id="acidBaseMessage" style="font-size: 1.4rem; text-align: center;">¡Mezcla ácido y base para ver burbujas!</p>
+            </div>
+
+            <div class="experiment-steps">
+                <h3 style="color: var(--color4); margin-bottom: 1.5rem; font-size: 1.8rem;">¿Qué son los ácidos y bases?</h3>
+                <div class="step">
+                    <span class="step-number">🍋</span>
+                    <strong>Ácidos:</strong> Tienen sabor agrio como el limón
+                </div>
+                <div class="step">
+                    <span class="step-number">🧼</span>
+                    <strong>Bases:</strong> Son resbaladizas como el jabón
+                </div>
+                <div class="step">
+                    <span class="step-number">⚡</span>
+                    <strong>Reacción:</strong> Cuando se mezclan, ¡hacen burbujas!
+                </div>
+            </div>
+        </section>
+
+        <!-- Más Experimentos -->
+        <section class="quick-activities">
+            <h2>Más Experimentos Virtuales <i class="fas fa-vials"></i></h2>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startPHExperiment()">
+                    <div class="activity-icon">🌈</div>
+                    <h3>Prueba de pH</h3>
+                    <p>Descubre si las sustancias son ácidas o básicas</p>
+                    <button class="play-btn">¡Probar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startCrystalExperiment()">
+                    <div class="activity-icon">✨</div>
+                    <h3>Cristales de Sal</h3>
+                    <p>Observa cómo se forman los cristales</p>
+                    <button class="play-btn">¡Observar!</button>
+                </div>
+                
+                <div class="activity-card" onclick="startReactionExperiment()">
+                    <div class="activity-icon">⚡</div>
+                    <h3>Reacción de Combustión</h3>
+                    <p>Ver cómo el oxígeno ayuda a quemar</p>
+                    <button class="play-btn">¡Experimentar!</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>¡La ciencia es divertida y segura! <i class="fas fa-shield-alt"></i></p>
+            <div class="social-icons">
+                <span class="social-icon">🧪</span>
+                <span class="social-icon">🔬</span>
+                <span class="social-icon">⚗️</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="experiments-script.js"></script>
+</body>
+</html>

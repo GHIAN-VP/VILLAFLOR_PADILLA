@@ -1,0 +1,219 @@
+/* ESTILOS EXTERNOS GMVP PARA HEADER */
+
+/* Header Container GMVP */
+.gmvp-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 0 20px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* Navigation Bar GMVP */
+.gmvp-nav {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15px 0 !important;
+}
+
+/* Logo GMVP */
+.gmvp-logo h2 {
+    color: white !important;
+    margin: 0 !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+/* Navigation Links GMVP */
+.gmvp-nav-links {
+    display: flex !important;
+    list-style: none !important;
+    gap: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.gmvp-nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    padding: 10px 15px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+.gmvp-nav-link:hover {
+    color: white !important;
+    background: rgba(255,255,255,0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+.gmvp-nav-link::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: -5px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 0 !important;
+    height: 2px !important;
+    background: white !important;
+    transition: width 0.3s ease !important;
+}
+
+.gmvp-nav-link:hover::after {
+    width: 80% !important;
+}
+
+/* Navigation Actions GMVP */
+.gmvp-nav-actions {
+    display: flex !important;
+    gap: 15px !important;
+    align-items: center !important;
+}
+
+/* Buttons GMVP */
+.gmvp-btn {
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.9rem !important;
+}
+
+.gmvp-btn-primary {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(255,107,107,0.3) !important;
+}
+
+.gmvp-btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255,107,107,0.4) !important;
+}
+
+.gmvp-btn-secondary {
+    background: rgba(255,255,255,0.2) !important;
+    color: white !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.gmvp-btn-secondary:hover {
+    background: rgba(255,255,255,0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Main Section Buttons GMVP */
+.gmvp-cta-btn {
+    padding: 15px 30px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    font-size: 1rem !important;
+    margin: 0 10px !important;
+}
+
+.gmvp-btn-primary-main {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(255,107,107,0.3) !important;
+}
+
+.gmvp-btn-primary-main:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255,107,107,0.4) !important;
+}
+
+.gmvp-btn-secondary-main {
+    background: rgba(255,255,255,0.2) !important;
+    color: white !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.gmvp-btn-secondary-main:hover {
+    background: rgba(255,255,255,0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+.gmvp-btn-outline-main {
+    background: transparent !important;
+    color: white !important;
+    border: 2px solid rgba(255,255,255,0.5) !important;
+}
+
+.gmvp-btn-outline-main:hover {
+    background: rgba(255,255,255,0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Hero Actions GMVP */
+.gmvp-hero-actions {
+    margin-top: 30px !important;
+}
+
+/* Responsive Design GMVP */
+@media (max-width: 768px) {
+    .gmvp-nav {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 20px 0 !important;
+    }
+    
+    .gmvp-nav-links {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 15px !important;
+    }
+    
+    .gmvp-nav-actions {
+        justify-content: center !important;
+    }
+    
+    .gmvp-hero-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        align-items: center !important;
+    }
+    
+    .gmvp-cta-btn {
+        margin: 5px 0 !important;
+        width: 200px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .gmvp-header {
+        padding: 0 15px !important;
+    }
+    
+    .gmvp-nav-links {
+        gap: 10px !important;
+    }
+    
+    .gmvp-nav-link {
+        padding: 8px 12px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .gmvp-btn {
+        padding: 10px 20px !important;
+        font-size: 0.8rem !important;
+    }
+}
